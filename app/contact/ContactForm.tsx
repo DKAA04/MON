@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { site } from "../content/site";
 
 const reasons = [
   { value: "join", label: "Join a future session" },
@@ -41,6 +42,13 @@ export function ContactForm({ initialReason }: { initialReason?: string }) {
           ))}
         </select>
       </div>
+      {reason === "volunteer" && (
+        <p className="form-note">
+          Want to join the team behind MON? Use the{" "}
+          <a href={site.teamForm.href} target="_blank" rel="noopener noreferrer">{site.teamForm.label}<span className="sr-only"> (opens in a new tab)</span></a>{" "}
+          instead. This form is for offering a skill or asking about volunteering.
+        </p>
+      )}
       <div className="field-grid">
         <div className="field">
           <label htmlFor="name">Name <span className="required" aria-hidden="true">*</span></label>

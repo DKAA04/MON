@@ -380,3 +380,28 @@
   .checklist-layout > .progress-panel { grid-column: 1 / 4; position: sticky; top: calc(var(--header-height) + var(--space-6)); }
   .checklist-layout > .checklist-groups { grid-column: 5 / -1; }
 }
+
+/* ---------- Recruitment callout (Team Interests & Involvement Form) ---------- */
+.team-callout {
+  display: grid;
+  gap: var(--space-5) var(--gutter);
+  padding-block: var(--space-7);
+  border-top: 2px solid var(--fuchsia);
+  border-bottom: 1px solid var(--rule);
+}
+.team-callout-head { display: flex; flex-direction: column; gap: var(--space-3); }
+.team-callout h2 { font-size: clamp(2.25rem, 1.6rem + 2.6vw, 4rem); line-height: 1; }
+.team-callout h2 em { color: var(--accent); }
+[data-mode="active"] .team-callout h2 em { color: var(--fuchsia); }
+.team-callout-copy { max-width: 30em; font-size: var(--type-lead); line-height: 1.5; color: var(--fg-muted); }
+.team-callout-action { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); }
+.team-callout-action .button { gap: var(--space-3); }
+.team-callout-note { font-size: var(--type-caption); color: var(--fg-muted); }
+@media (min-width: 1024px) {
+  .team-callout { grid-template-columns: 5fr 4fr 3fr; align-items: end; }
+  .team-callout-action { align-items: flex-end; text-align: right; }
+}
+/* Placement */
+.participate .team-callout { margin-top: var(--space-9); }
+.contact-team { padding-bottom: var(--space-10); }
+.form-note a, .team-callout-note a { text-decoration: underline; text-underline-offset: 3px; }

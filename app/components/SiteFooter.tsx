@@ -24,6 +24,7 @@ export function SiteFooter() {
           <h2>Take part</h2>
           <Link href="/contact?reason=join">Join the community</Link>
           <Link href="/contact?reason=volunteer">Volunteer</Link>
+          <a href={site.teamForm.href} target="_blank" rel="noopener noreferrer">Join the team<span className="sr-only"> (opens in a new tab)</span></a>
           <Link href="/contact?reason=partnership">Partner with MON</Link>
           <Link href="/shop">Shop</Link>
         </nav>

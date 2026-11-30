@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLink, Folio, PageOpener, Portrait, Spark } from "../components/editorial";
+import { ArrowLink, ExternalLink, Folio, PageOpener, Portrait, Spark } from "../components/editorial";
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
 import { events, eventStatus } from "../content/events";
+import { site } from "../content/site";
 import { pillarById, pillars, type PillarId } from "../content/pillars";
 
 // Event status (upcoming / past) depends on today's date, so refresh hourly.
@@ -121,6 +122,7 @@ export default function ProgramsPage() {
                 <div className="actions">
                   <Link className="button" href="/events">View upcoming events</Link>
                   <ArrowLink href="/contact?reason=programs">Suggest a program</ArrowLink>
+                  <ExternalLink href={site.teamForm.href}>Join the team</ExternalLink>
                 </div>
               </div>
             </div>

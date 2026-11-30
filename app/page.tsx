@@ -3,6 +3,7 @@ import { ArrowLink, CroppedWordmark, Folio, Portrait, Spark } from "./components
 import { CalendarLinks, EventRow, EventVisual, PillarTag, RegisterButton } from "./components/events/EventParts";
 import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";
+import { TeamCallout } from "./components/team/TeamCallout";
 import { plannedEvents, upcomingEvents } from "./content/events";
 import { founder } from "./content/founder";
 import { journal } from "./content/journal";
@@ -276,6 +277,7 @@ export default function Home() {
                 </li>
               ))}
             </ol>
+            <TeamCallout />
           </div>
         </section>
 

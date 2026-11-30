@@ -3,12 +3,13 @@ import Link from "next/link";
 import { PageOpener } from "../components/editorial";
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
+import { TeamCallout } from "../components/team/TeamCallout";
 import { site } from "../content/site";
 import { ContactForm } from "./ContactForm";
 
 export const metadata: Metadata = {
   title: "Join Us",
-  description: "Come to an event, join the community, volunteer or explore a partnership with Mind Over Numb.",
+  description: "Come to an event, join the community, volunteer, join the team or explore a partnership with Mind Over Numb.",
 };
 
 const pathways = [
@@ -50,6 +51,10 @@ export default async function ContactPage({
             ))}
           </ol>
         </section>
+
+        <div className="wrap contact-team">
+          <TeamCallout />
+        </div>
 
         <section className="contact" id="message-form" aria-labelledby="contact-title">
           <div className="grid contact-grid">

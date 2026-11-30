@@ -9,6 +9,11 @@ export const site = {
   places: "Brussels · Luxembourg",
   email: "n.haririan@mindovernumb.org",
   whatsapp: { href: "https://wa.me/971581407650", label: "+971 58 140 7650" },
+  /** Recruitment: joining the team behind MON. Separate from the contact form (sessions, volunteering skills, partnerships). */
+  teamForm: {
+    href: "https://docs.google.com/forms/d/e/1FAIpQLSfpK38GvjPfdymuHI85UZUKNVZarot3xDdDzR_B5UAYq8AzBA/viewform",
+    label: "Team Interests & Involvement Form",
+  },
   artblossomInstagram: { href: "https://www.instagram.com/artblossom.collective/", label: "@artblossom.collective" },
   /** The MON Instagram handle is not confirmed yet (the Friendsgiving poster shows @mon.brussels). Set it here once approved. */
   instagram: null as null | { href: string; label: string },

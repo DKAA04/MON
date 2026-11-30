@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLink, Portrait, Spark } from "../components/editorial";
+import { ArrowLink, ExternalLink, Portrait, Spark } from "../components/editorial";
 import { TableOfContents } from "../components/longform/TableOfContents";
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
 import { founder, founderNoteIsComplete } from "../content/founder";
+import { site } from "../content/site";
 import { pillars } from "../content/pillars";
 
 export const metadata: Metadata = {
@@ -165,6 +166,7 @@ export default function AboutPage() {
                 <Link className="button" href="/events">Find your next experience</Link>
                 <ArrowLink href="/programs">See what we do</ArrowLink>
                 <ArrowLink href="/contact?reason=partnership">Partner with MON</ArrowLink>
+                <ExternalLink href={site.teamForm.href}>Join the team</ExternalLink>
               </div>
             </section>
           </div>
