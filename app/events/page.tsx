@@ -7,6 +7,9 @@ import { SiteHeader } from "../components/SiteHeader";
 import { pastEvents, plannedEvents, upcomingEvents } from "../content/events";
 import { site } from "../content/site";
 
+// Event status (upcoming / past) depends on today's date, so refresh hourly.
+export const revalidate = 3600;
+
 export const metadata: Metadata = {
   title: "What’s On",
   description: "Upcoming Mind Over Numb community events in Brussels: dates, locations, prices and registration links.",

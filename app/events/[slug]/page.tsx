@@ -9,6 +9,9 @@ import { eventStatus, events, getEvent, type MonEvent } from "../../content/even
 import { pillarById } from "../../content/pillars";
 import { campusName } from "../../content/site";
 
+// Event status (upcoming / past) depends on today's date, so refresh hourly.
+export const revalidate = 3600;
+
 type Params = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {

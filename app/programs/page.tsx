@@ -6,6 +6,9 @@ import { SiteHeader } from "../components/SiteHeader";
 import { events, eventStatus } from "../content/events";
 import { pillarById, pillars, type PillarId } from "../content/pillars";
 
+// Event status (upcoming / past) depends on today's date, so refresh hourly.
+export const revalidate = 3600;
+
 export const metadata: Metadata = {
   title: "What We Do",
   description: "Create, connect, move and grow: the four pillars of the Mind Over Numb programme.",

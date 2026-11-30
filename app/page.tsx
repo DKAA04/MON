@@ -9,6 +9,9 @@ import { journal } from "./content/journal";
 import { pillars } from "./content/pillars";
 import { site } from "./content/site";
 
+// Event status (upcoming / past) depends on today's date, so refresh hourly.
+export const revalidate = 3600;
+
 const pathways = [
   { title: "Come to an event", copy: "Pick a date, sign up and come as you are. Come with friends or on your own.", href: "/events", cta: "See what’s on" },
   { title: "Join the community", copy: "Tell us you’re curious. A simple first message is enough.", href: "/contact?reason=join", cta: "Say hello" },
