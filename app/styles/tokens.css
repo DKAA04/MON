@@ -1,0 +1,277 @@
+/* Mind Over Numb design tokens.
+   1. Brand palette: the only place raw colour values live.
+   2. Semantic tokens: what components use. They are redefined per experience
+      (html[data-mode="calm" | "active"]) and per band (.on-dark, .band-*), so a
+      component never needs to know which mode it is in. */
+
+:root {
+  /* ---------- 1. Brand palette ---------- */
+  --rich-black: #0a0a0a;
+  --raw: #f5f2ee;            /* Unbleached Raw */
+  --fuchsia: #ff2aa1;        /* MON Fuchsia: signature */
+  --burgundy: #6b183e;       /* Deep Burgundy */
+  --chartreuse: #b9c748;     /* Chartreuse Green: primary green */
+  --chartreuse-muted: #a5ab53;
+  --chartreuse-bright: #d2f36a; /* rare, Active only */
+
+  /* Supporting neutrals derived from the palette */
+  --sand: #e9e4dd;
+  --stone: #b8afa8;
+  --ash: #5f5752;            /* 6.5:1 on raw */
+  --charcoal: #151215;
+  --line-light: #d2cbc4;
+  --line-dark: #3a3539;
+
+  /* Legacy aliases kept for older selectors */
+  --canvas-light: var(--raw);
+  --canvas-dark: var(--rich-black);
+  --brand-fuchsia: var(--fuchsia);
+  --brand-burgundy: var(--burgundy);
+  --text-light: var(--raw);
+  --text-dark: var(--rich-black);
+
+  /* ---------- Type ---------- */
+  --font-display: "ivypresto-headline", "Bodoni 72", Georgia, serif;
+  --font-condensed: "acumin-pro-condensed", "Roboto Condensed", "Arial Narrow", sans-serif;
+  /* Stand-in for regular-width Acumin Pro, which the Adobe kit does not serve. */
+  --font-body: "source-sans-3", "Source Sans 3", Arial, sans-serif;
+
+  --type-mega: clamp(4.25rem, 15.5vw, 16rem);
+  --type-display: clamp(4rem, 13vw, 13.75rem);
+  --type-hero: clamp(3.25rem, 8vw, 8.5rem);
+  --type-page: clamp(2.75rem, 6vw, 6rem);
+  --type-section: clamp(2.125rem, 4.5vw, 4.5rem);
+  --type-secondary: clamp(1.625rem, 1.2rem + 1.7vw, 2.75rem);
+  --type-title: clamp(1.375rem, 1.15rem + 0.9vw, 2rem);
+  --type-lead: clamp(1.125rem, 0.95rem + 0.6vw, 1.5rem);
+  --type-body: clamp(1rem, 0.94rem + 0.25vw, 1.125rem);
+  --type-small: 0.9375rem;
+  --type-nav: 0.875rem;
+  --type-label: 0.75rem;
+  --type-caption: 0.8125rem;
+
+  --track-hero: -0.045em;
+  --track-page: -0.035em;
+  --track-title: -0.02em;
+  --track-label: 0.14em;
+  --track-meta: 0.1em;
+
+  --measure: 62ch;
+  --reading: 38rem;
+
+  /* ---------- Space ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 40px;
+  --space-8: 48px;
+  --space-9: 64px;
+  --space-10: 80px;
+  --space-11: 96px;
+  --space-12: 120px;
+  --space-13: 144px;
+
+  /* ---------- Grid (mobile first) ---------- */
+  --margin: 20px;
+  --gutter: 16px;
+  --section: 64px;
+  --content-max: 1600px;
+  --header-height: 64px;
+  --radius: 2px;
+
+  /* ---------- Motion ---------- */
+  --time-instant: 120ms;
+  --time-hover: 200ms;
+  --time-nav: 250ms;
+  --time-menu: 340ms;
+  --time-page: 280ms;
+  --time-image: 750ms;
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+}
+
+/* ---------- 2. Semantic tokens ---------- */
+
+/* Calm, on Unbleached Raw: the default experience. */
+:root,
+[data-mode="calm"] {
+  --bg: var(--raw);
+  --surface: var(--sand);
+  --fg: var(--rich-black);
+  --fg-muted: var(--ash);
+  --rule: var(--line-light);
+  --rule-strong: var(--rich-black);
+  --accent: var(--burgundy);         /* text-safe accent */
+  --mark: var(--fuchsia);            /* rules, sparks, punctuation: never small text */
+  --green: var(--chartreuse-muted);  /* decorative only on raw */
+  --cta-bg: var(--rich-black);
+  --cta-fg: var(--raw);
+  --cta-hover-bg: var(--burgundy);
+  --cta-hover-fg: var(--raw);
+  --focus: var(--burgundy);
+  --selection: var(--fuchsia);
+
+  --h-font: var(--font-display);
+  --h-weight: 400;
+  --h-case: none;
+  --h-track: var(--track-page);
+  --h-leading: 1.02;
+  --h-scale: 1;
+  --h3-font: var(--font-display);
+  --h3-weight: 400;
+  --h3-case: none;
+  --h3-track: var(--track-title);
+
+  --rise: 14px;
+  --reveal-time: 750ms;
+  --hover-lift: 0px;
+}
+
+/* Active, on Rich Black. */
+[data-mode="active"] {
+  --bg: var(--rich-black);
+  --surface: var(--charcoal);
+  --fg: var(--raw);
+  --fg-muted: var(--stone);
+  --rule: var(--line-dark);
+  --rule-strong: var(--raw);
+  --accent: var(--chartreuse);
+  --mark: var(--fuchsia);
+  --green: var(--chartreuse);
+  --cta-bg: var(--chartreuse);
+  --cta-fg: var(--rich-black);
+  --cta-hover-bg: var(--fuchsia);
+  --cta-hover-fg: var(--rich-black);
+  --focus: var(--chartreuse);
+  --selection: var(--chartreuse);
+
+  --h-font: var(--font-condensed);
+  --h-weight: 700;
+  --h-case: uppercase;
+  --h-track: -0.005em;
+  --h-leading: 0.9;
+  --h-scale: 1.18;
+  --h3-font: var(--font-condensed);
+  --h3-weight: 700;
+  --h3-case: uppercase;
+  --h3-track: 0;
+
+  --rise: 36px;
+  --reveal-time: 650ms;
+  --hover-lift: -4px;
+}
+
+/* Dark band inside Calm (events, beliefs, footer). */
+.on-dark {
+  --bg: var(--rich-black);
+  --surface: var(--charcoal);
+  --fg: var(--raw);
+  --fg-muted: var(--stone);
+  --rule: var(--line-dark);
+  --rule-strong: var(--raw);
+  --accent: var(--fuchsia);
+  --mark: var(--fuchsia);
+  --green: var(--chartreuse-muted);
+  --cta-bg: var(--raw);
+  --cta-fg: var(--rich-black);
+  --cta-hover-bg: var(--fuchsia);
+  --cta-hover-fg: var(--rich-black);
+  --focus: var(--raw);
+}
+/* The same band inside Active is lifted off the black instead. */
+[data-mode="active"] .on-dark {
+  --bg: var(--charcoal);
+  --accent: var(--chartreuse);
+  --green: var(--chartreuse);
+  --cta-bg: var(--chartreuse);
+  --cta-fg: var(--rich-black);
+  --focus: var(--chartreuse);
+}
+
+/* Colour bands: identical in both experiences. */
+.band-fuchsia {
+  --bg: var(--fuchsia);
+  --surface: #f01b93;
+  --fg: var(--rich-black);
+  --fg-muted: #3d0a26;
+  --rule: rgba(10, 10, 10, 0.35);
+  --rule-strong: var(--rich-black);
+  --accent: var(--rich-black);
+  --mark: var(--rich-black);
+  --green: var(--rich-black);
+  --cta-bg: var(--rich-black);
+  --cta-fg: var(--raw);
+  --cta-hover-bg: var(--raw);
+  --cta-hover-fg: var(--rich-black);
+  --focus: var(--rich-black);
+}
+.band-burgundy {
+  --bg: var(--burgundy);
+  --surface: #5a1334;
+  --fg: var(--raw);
+  --fg-muted: #e3cdd6;
+  --rule: rgba(245, 242, 238, 0.28);
+  --rule-strong: var(--raw);
+  --accent: var(--raw);
+  --mark: var(--fuchsia);
+  --green: var(--chartreuse);
+  --cta-bg: var(--raw);
+  --cta-fg: var(--rich-black);
+  --cta-hover-bg: var(--fuchsia);
+  --cta-hover-fg: var(--rich-black);
+  --focus: var(--raw);
+}
+.band-chartreuse {
+  --bg: var(--chartreuse);
+  --surface: #aab83c;
+  --fg: var(--rich-black);
+  --fg-muted: #2b2f0d;
+  --rule: rgba(10, 10, 10, 0.3);
+  --rule-strong: var(--rich-black);
+  --accent: var(--rich-black);
+  --mark: var(--rich-black);
+  --green: var(--rich-black);
+  --cta-bg: var(--rich-black);
+  --cta-fg: var(--raw);
+  --cta-hover-bg: var(--fuchsia);
+  --cta-hover-fg: var(--rich-black);
+  --focus: var(--rich-black);
+}
+.band-sand {
+  --bg: var(--sand);
+  --rule: #cfc6bd;
+}
+[data-mode="active"] .band-sand {
+  --bg: var(--charcoal);
+  --rule: var(--line-dark);
+}
+
+/* Long-form reading keeps the serif voice in both experiences. */
+.longform {
+  --h-font: var(--font-display);
+  --h-weight: 400;
+  --h-case: none;
+  --h-track: var(--track-page);
+  --h-leading: 1.04;
+  --h-scale: 1;
+  --h3-font: var(--font-display);
+  --h3-weight: 400;
+  --h3-case: none;
+  --h3-track: var(--track-title);
+}
+
+/* Breakpoints (media queries cannot read custom properties):
+   390 · 768 (8 columns) · 1024 (12 columns) · 1440 */
+@media (max-width: 374px) { :root { --margin: 16px; } }
+@media (min-width: 390px) { :root { --margin: 24px; } }
+@media (min-width: 768px) {
+  :root { --margin: 32px; --gutter: 20px; --section: 88px; --header-height: 72px; }
+}
+@media (min-width: 1024px) {
+  :root { --margin: 48px; --gutter: 24px; --section: 120px; --header-height: 80px; }
+}
+@media (min-width: 1440px) { :root { --margin: 72px; --section: 144px; } }

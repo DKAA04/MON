@@ -1,0 +1,163 @@
+/* Long-form reading: Who We Are and the founder's note.
+   Reference: the founder's-note screenshot. Left-hand index, thin fuchsia
+   rule, large right-hand reading area, serif headlines, controlled measure. */
+
+.founder-opener { padding-block: var(--space-9) var(--space-10); }
+.founder-opener .founder-headline { font-size: clamp(3rem, 9vw, 9.5rem); }
+
+/* ---------- Two-column reading layout ---------- */
+.longform-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding-block: 0 var(--section);
+}
+.longform-aside {
+  position: sticky;
+  top: var(--header-height);
+  z-index: 5;
+  margin-inline: calc(var(--margin) * -1);
+  padding-inline: var(--margin);
+  background: var(--bg);
+  border-bottom: 1px solid var(--rule);
+}
+.toc { display: flex; align-items: center; gap: var(--space-4); }
+.toc-label { flex: none; display: none; }
+.toc ol {
+  display: flex;
+  gap: var(--space-5);
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+  -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
+          mask-image: linear-gradient(90deg, #000 85%, transparent);
+}
+.toc ol::-webkit-scrollbar { display: none; }
+.toc li { flex: none; scroll-snap-align: start; }
+.toc a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 52px;
+  white-space: nowrap;
+  font-size: var(--type-small);
+  color: var(--fg-muted);
+  transition: color var(--time-hover) var(--ease-standard);
+}
+.toc a span { font-family: var(--font-condensed); font-size: var(--type-label); font-weight: 700; letter-spacing: var(--track-meta); }
+.toc a:hover { color: var(--fg); }
+.toc a[aria-current="location"] { color: var(--fg); box-shadow: inset 0 -2px 0 var(--fuchsia); }
+[data-mode="active"] .toc a[aria-current="location"] { color: var(--chartreuse); box-shadow: inset 0 -2px 0 var(--chartreuse); }
+
+.longform-body { min-width: 0; }
+
+@media (min-width: 1024px) {
+  .longform-layout {
+    grid-template-columns: minmax(200px, 24%) minmax(0, 1fr);
+    padding-top: var(--space-10);
+  }
+  .longform-aside {
+    top: calc(var(--header-height) + var(--space-6));
+    align-self: start;
+    margin: 0;
+    padding: 0 var(--space-6) 0 0;
+    border-bottom: 0;
+    background: none;
+  }
+  .toc { display: block; }
+  .toc-label { display: block; margin-bottom: var(--space-3); }
+  .toc ol { display: flex; flex-direction: column; gap: 0; overflow: visible; -webkit-mask-image: none; mask-image: none; }
+  .toc a { width: 100%; min-height: 44px; border-top: 1px solid var(--rule); white-space: normal; }
+  .toc li:last-child a { border-bottom: 1px solid var(--rule); }
+  .toc a[aria-current="location"] { box-shadow: inset 2px 0 0 var(--fuchsia); padding-left: var(--space-3); }
+  [data-mode="active"] .toc a[aria-current="location"] { box-shadow: inset 2px 0 0 var(--chartreuse); }
+  .toc a { transition: color var(--time-hover), padding var(--time-nav) var(--ease-enter); }
+  /* The thin fuchsia rule between index and reading column. */
+  .longform-body { padding-left: clamp(40px, 6vw, 112px); border-left: 1px solid var(--fuchsia); }
+}
+
+/* ---------- Sections ---------- */
+.lf-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  max-width: 46rem;
+  padding-block: var(--space-9);
+  border-bottom: 1px solid var(--rule);
+}
+.lf-section:last-child { border-bottom: 0; }
+.lf-section h2 { font-size: clamp(2.25rem, 1.6rem + 2.6vw, 4.25rem); line-height: 1.02; }
+.lf-section h2 em { color: var(--accent); }
+.lf-section > p { max-width: var(--reading); font-size: 1.125rem; line-height: 1.7; }
+.lf-section > .lf-lead { font-size: var(--type-lead); line-height: 1.55; }
+.lf-small { font-size: var(--type-small) !important; color: var(--fg-muted); }
+@media (min-width: 1024px) { .lf-section:first-child { padding-top: 0; } }
+
+/* Founder pull quote */
+.lf-quote { display: flex; flex-direction: column; gap: var(--space-5); }
+.lf-quote blockquote p {
+  max-width: none;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 1.6rem + 4vw, 5.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+.lf-quote blockquote em { display: block; color: var(--burgundy); }
+[data-mode="active"] .lf-quote blockquote em { color: var(--fuchsia); }
+.lf-quote figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); padding-top: var(--space-3); border-top: 1px solid var(--fuchsia); width: min(100%, 22rem); }
+.lf-quote figcaption strong { font-family: var(--font-display); font-size: var(--type-title); font-weight: 400; font-style: italic; }
+.lf-quote figcaption span { font-family: var(--font-condensed); font-size: var(--type-label); font-weight: 700; letter-spacing: var(--track-label); text-transform: uppercase; color: var(--fg-muted); }
+.lf-portrait { width: min(100%, 420px); height: auto; }
+.lf-note { display: flex; flex-direction: column; gap: var(--space-5); }
+.lf-note p { max-width: var(--reading); font-size: 1.1875rem; line-height: 1.75; }
+.lf-note p:first-child::first-letter { float: left; margin: 0.08em 0.1em 0 0; font-family: var(--font-display); font-size: 4.2em; line-height: 0.8; color: var(--accent); }
+
+.lf-pull { margin: 0; padding-left: var(--space-5); border-left: 2px solid var(--fuchsia); }
+.lf-pull p, p.lf-pull {
+  max-width: 18em;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.2rem + 2vw, 3rem);
+  font-style: italic;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+[data-mode="active"] .lf-pull p { font-family: var(--font-condensed); font-style: normal; font-weight: 700; text-transform: uppercase; letter-spacing: 0; line-height: 0.95; font-size: clamp(2.25rem, 1.4rem + 3.4vw, 4.5rem); color: var(--fuchsia); }
+
+/* Beliefs */
+.lf-beliefs { display: flex; flex-direction: column; border-bottom: 1px solid var(--rule); }
+.lf-beliefs li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: var(--space-2) var(--space-4); padding-block: var(--space-5); border-top: 1px solid var(--rule); }
+.lf-beliefs span { grid-row: 1 / span 2; padding-top: 0.6em; font-family: var(--font-condensed); font-size: var(--type-label); font-weight: 700; letter-spacing: var(--track-meta); color: var(--accent); }
+.lf-beliefs h3 { font-size: var(--type-secondary); }
+.lf-beliefs p { color: var(--fg-muted); }
+
+/* Pillars */
+.lf-pillars { border-bottom: 1px solid var(--rule); }
+.lf-pillars a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-1) var(--space-4);
+  align-items: baseline;
+  padding-block: var(--space-4);
+  border-top: 1px solid var(--rule);
+}
+.lf-pillar-name { font-family: var(--font-display); font-size: var(--type-secondary); line-height: 1.1; transition: color var(--time-hover); }
+[data-mode="active"] .lf-pillar-name { font-family: var(--font-condensed); font-weight: 700; text-transform: uppercase; color: var(--pillar); }
+.lf-pillar-copy { grid-column: 1; color: var(--fg-muted); font-size: var(--type-small); }
+.lf-pillars a > span[aria-hidden] { grid-column: 2; grid-row: 1; transition: transform var(--time-hover) var(--ease-standard); }
+.lf-pillars a:hover .lf-pillar-name { color: var(--accent); }
+.lf-pillars a:hover > span[aria-hidden] { transform: translateX(4px); }
+.lf-pillars li { border-left: 3px solid transparent; transition: border-color var(--time-hover), padding var(--time-nav) var(--ease-enter); }
+.lf-pillars li:hover { border-left-color: var(--pillar); padding-left: var(--space-3); }
+
+/* What MON is not */
+.lf-not { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.lf-not li {
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--rule-strong);
+  font-family: var(--font-condensed);
+  font-size: var(--type-label);
+  font-weight: 700;
+  letter-spacing: var(--track-meta);
+  text-transform: uppercase;
+}
+.lf-not li::before { content: "Not "; color: var(--fg-muted); }
+.lf-end h2 { font-size: clamp(2.5rem, 1.6rem + 3.4vw, 5rem); }

@@ -1,0 +1,165 @@
+import type { PillarId } from "./pillars";
+
+/**
+ * MON events. Add confirmed events only.
+ *
+ * - `start`/`end` are ISO dates with the Brussels offset. Events without a
+ *   `start` are shown as "in planning" and never get a registration button or
+ *   calendar export.
+ * - An event moves from "upcoming" to "past" automatically once `end` passes.
+ * - `signUp` must be the real registration link.
+ */
+export type MonEvent = {
+  slug: string;
+  title: string;
+  pillar: PillarId;
+  format: string;
+  summary: string;
+  body: string[];
+  start?: string;
+  end?: string;
+  when: string;
+  where: string;
+  campus?: string;
+  city: string;
+  price?: string;
+  note?: string;
+  signUp?: string;
+  /** Where a past event's archive story lives. */
+  archive?: string;
+  poster?: { src: string; width: number; height: number; alt: string };
+  /** Typographic plate used when there is no approved image. */
+  plate: { tone: "fuchsia" | "burgundy" | "ink" | "chartreuse" | "raw"; top: string; word: string };
+};
+
+export const events: MonEvent[] = [
+  {
+    slug: "friendsgiving",
+    title: "MON Friendsgiving",
+    pillar: "connect",
+    format: "Shared buffet",
+    summary: "An evening of sharing food, meeting new people and coming together around one table.",
+    body: [
+      "Bring a dish from your country or a favourite of yours — you’re also welcome to come without food!",
+      "Come with friends or come on your own — there’s a place for you.",
+    ],
+    start: "2026-12-02T18:00:00+01:00",
+    end: "2026-12-02T21:00:00+01:00",
+    when: "Wednesday, 2 December 2026 · 18:00–21:00",
+    where: "KU Leuven Brussels campus · Breakroom 1119",
+    campus: "ku-leuven-brussels",
+    city: "Brussels",
+    price: "€2 if you bring food · €5.50 if you don’t",
+    note: "Spaces are limited!",
+    signUp: "https://forms.gle/XPLpjAFgNXBp9wZK6",
+    poster: {
+      src: "/images/events/friendsgiving.jpg",
+      width: 940,
+      height: 788,
+      alt: "Invitation: MON Friendsgiving, a shared buffet and an evening together. KU Leuven Brussels campus, Breakroom 1119. Wednesday 2 December, 18:00 to 21:00.",
+    },
+    plate: { tone: "burgundy", top: "Friendsgiving", word: "One table" },
+  },
+  {
+    slug: "game-night",
+    title: "MON Game Night",
+    pillar: "connect",
+    format: "Social evening",
+    summary: "Games, music and an easy way to meet the community without needing a perfect introduction.",
+    body: [],
+    when: "Date to be announced",
+    where: "Brussels",
+    city: "Brussels",
+    plate: { tone: "raw", top: "Brussels", word: "Game Night" },
+  },
+  {
+    slug: "artblossom",
+    title: "ArtBlossom × MON",
+    pillar: "create",
+    format: "Student Art Exhibition & Live Auction",
+    summary: "Our first creative gathering featured art, music and community.",
+    body: [
+      "Our student art exhibition and live auction brought creative expression and community together. A first chapter in showing what can happen when people make something together.",
+    ],
+    start: "2026-05-18T15:00:00+02:00",
+    end: "2026-05-18T20:00:00+02:00",
+    when: "18 May 2026 · 15:00–20:00",
+    where: "KU Leuven Brussels Campus, Hermes 1.119",
+    campus: "ku-leuven-brussels",
+    city: "Brussels",
+    archive: "/artblossom",
+    plate: { tone: "fuchsia", top: "ArtBlossom", word: "18.05" },
+  },
+];
+
+const ends = (event: MonEvent) => Date.parse(event.end ?? event.start ?? "");
+
+export function upcomingEvents(now = Date.now()) {
+  return events
+    .filter((event) => event.start && ends(event) > now)
+    .sort((a, b) => Date.parse(a.start!) - Date.parse(b.start!));
+}
+
+export function plannedEvents() {
+  return events.filter((event) => !event.start);
+}
+
+export function pastEvents(now = Date.now()) {
+  return events
+    .filter((event) => event.start && ends(event) <= now)
+    .sort((a, b) => Date.parse(b.start!) - Date.parse(a.start!));
+}
+
+export const getEvent = (slug: string) => events.find((event) => event.slug === slug);
+
+/** Status shown to visitors. */
+export function eventStatus(event: MonEvent, now = Date.now()) {
+  if (!event.start) return "In planning";
+  return ends(event) > now ? "Upcoming" : "Past event";
+}
+
+/* ---------- Dates, shown in Brussels time whatever the visitor's zone ---------- */
+const tz = "Europe/Brussels";
+export function dateParts(iso: string) {
+  const date = new Date(iso);
+  const part = (options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat("en-GB", { timeZone: tz, ...options }).format(date);
+  return { day: part({ day: "2-digit" }), month: part({ month: "short" }), year: part({ year: "numeric" }), weekday: part({ weekday: "short" }) };
+}
+
+/* ---------- Calendar export ---------- */
+const utcStamp = (iso: string) => new Date(iso).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+const icsText = (value: string) => value.replace(/\\/g, "\\\\").replace(/[,;]/g, (match) => `\\${match}`).replace(/\n/g, "\\n");
+
+export function icsHref(event: MonEvent) {
+  if (!event.start || !event.end) return null;
+  const lines = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Mind Over Numb//Events//EN",
+    "CALSCALE:GREGORIAN",
+    "BEGIN:VEVENT",
+    `UID:${event.slug}-${utcStamp(event.start)}@mindovernumb`,
+    `DTSTAMP:${utcStamp(event.start)}`,
+    `DTSTART:${utcStamp(event.start)}`,
+    `DTEND:${utcStamp(event.end)}`,
+    `SUMMARY:${icsText(event.title)}`,
+    `DESCRIPTION:${icsText(event.summary + (event.signUp ? `\nSign up: ${event.signUp}` : ""))}`,
+    `LOCATION:${icsText(event.where)}`,
+    "END:VEVENT",
+    "END:VCALENDAR",
+  ];
+  return `data:text/calendar;charset=utf-8,${encodeURIComponent(lines.join("\r\n"))}`;
+}
+
+export function googleCalendarHref(event: MonEvent) {
+  if (!event.start || !event.end) return null;
+  const params = new URLSearchParams({
+    action: "TEMPLATE",
+    text: event.title,
+    dates: `${utcStamp(event.start)}/${utcStamp(event.end)}`,
+    details: event.summary + (event.signUp ? `\n\nSign up: ${event.signUp}` : ""),
+    location: event.where,
+    ctz: tz,
+  });
+  return `https://calendar.google.com/calendar/render?${params.toString()}`;
+}

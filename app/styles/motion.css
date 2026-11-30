@@ -1,0 +1,66 @@
+/* Motion. Content is complete without it: entrances are CSS only, scroll
+   reveals are added by script to below-the-fold elements only, and every
+   moving thing stops under prefers-reduced-motion.
+   Calm: short fades and small rises. Active: masks, larger travel, a marquee. */
+
+/* Route change: opacity only, so nothing shifts. */
+main { animation: page-in var(--time-page) var(--ease-standard) both; }
+@keyframes page-in { from { opacity: 0; } }
+
+/* Switching experience: a short cross-fade where the browser supports view transitions. */
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 420ms; animation-timing-function: var(--ease-standard); }
+
+/* ---------- Calm hero ---------- */
+.hero-calm-figure .portrait { animation: calm-image-in 1100ms var(--ease-enter) both; }
+@keyframes calm-image-in { from { opacity: 0; transform: scale(1.03); } }
+.hero-calm-copy > * { animation: rise-in 700ms var(--ease-enter) both; }
+.hero-calm-copy > h1 { animation-delay: 90ms; }
+.hero-calm-copy > .hero-intro { animation-delay: 200ms; }
+.hero-calm-copy > .actions { animation-delay: 300ms; }
+.hero-calm-spark { animation: spark-in 1200ms 300ms var(--ease-enter) both; }
+@keyframes rise-in { from { opacity: 0; transform: translateY(var(--rise)); } }
+@keyframes spark-in { from { opacity: 0; transform: rotate(-45deg) scale(0.6); } }
+
+/* ---------- Active hero: words rise out of a mask, the spark turns in ---------- */
+.hero-word { animation: word-in 800ms var(--ease-enter) both; }
+.hero-word:nth-child(2) { animation-delay: 90ms; }
+.hero-word:nth-child(3) { animation-delay: 180ms; }
+.hero-word:nth-child(4) { animation-delay: 270ms; }
+@keyframes word-in { from { clip-path: inset(0 0 100% 0); transform: translateY(0.25em); } to { clip-path: inset(0 0 -10% 0); transform: none; } }
+.hero-active-figure .portrait { animation: mask-in 1100ms 250ms var(--ease-enter) both; }
+@keyframes mask-in { from { clip-path: inset(100% 0 0 0); transform: scale(1.12); } to { clip-path: inset(0); transform: none; } }
+.hero-active-spark { animation: spark-spin 1400ms 350ms var(--ease-enter) both; }
+@keyframes spark-spin { from { opacity: 0; transform: rotate(-180deg) scale(0.3); } }
+.hero-bar { animation: rise-in 700ms 420ms var(--ease-enter) both; }
+.marquee-track { animation: marquee 38s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* ---------- Scroll reveal ---------- */
+[data-reveal] {
+  transition:
+    opacity var(--reveal-time) var(--ease-enter),
+    transform var(--reveal-time) var(--ease-enter),
+    clip-path var(--reveal-time) var(--ease-enter);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal-pending { opacity: 0; transform: translateY(var(--rise)); }
+[data-mode="active"] .reveal-pending { clip-path: inset(0 0 30% 0); }
+.reveal-pending:focus-within { opacity: 1; transform: none; clip-path: none; }
+
+/* Active: editorial rules draw in. */
+[data-mode="active"] .folio { background: linear-gradient(var(--chartreuse), var(--chartreuse)) 0 -1px / 0 1px no-repeat; animation: rule-in 900ms var(--ease-enter) 200ms forwards; }
+@keyframes rule-in { to { background-size: 100% 1px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal-pending { opacity: 1; transform: none; clip-path: none; }
+  [data-mode="active"] .folio { background-size: 100% 1px; }
+  .marquee-track { transform: none; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
+}
+
+@media print {
+  .reveal-pending { opacity: 1; transform: none; clip-path: none; }
+}
