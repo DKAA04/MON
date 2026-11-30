@@ -29,12 +29,18 @@ export default function JournalPage() {
           <section className="wrap journal-cover" aria-labelledby="cover-title">
             <Folio label={`Issue ${cover.issue} · Cover story`} meta={cover.kind} />
             <article className="grid journal-cover-grid" data-pillar={cover.pillar}>
-              <Link className="journal-cover-plate plate plate-fuchsia" href={cover.href} tabIndex={-1} aria-hidden="true">
-                <span>{cover.title} {cover.titleEm}</span>
-                <Spark />
-                <b>18.05</b>
-                <span>{cover.place}</span>
-              </Link>
+              {cover.image ? (
+                <Link className="journal-cover-photo" href={cover.href} tabIndex={-1} aria-hidden="true">
+                  <img src={cover.image.src} alt="" width={cover.image.width} height={cover.image.height} decoding="async" />
+                </Link>
+              ) : (
+                <Link className="journal-cover-plate plate plate-fuchsia" href={cover.href} tabIndex={-1} aria-hidden="true">
+                  <span>{cover.title} {cover.titleEm}</span>
+                  <Spark />
+                  <b>18.05</b>
+                  <span>{cover.place}</span>
+                </Link>
+              )}
               <div className="journal-cover-body">
                 <p className="journal-meta">
                   <span className="pillar-tag" data-pillar={cover.pillar}>{pillarById(cover.pillar).title}</span>

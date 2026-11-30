@@ -46,7 +46,8 @@ const routes = [
   ["/events/game-night", /The date, place and registration link will appear here once confirmed\./],
   ["/events/artblossom", /This event has taken place\./],
   ["/journal", /A record of what we/],
-  ["/artblossom", /Hermes 1.119/],
+  ["/artblossom", /The next edition is in the works./],
+  ["/artblossom/edition-01", /Hermes 1.119/],
   ["/contact", /not an emergency or/],
   ["/shop", /No payment is being collected yet./],
   ["/launch-checklist", /From good idea to safe first launch./],
@@ -89,4 +90,19 @@ test("unknown events return 404", async () => {
 test("the checklist is kept out of search results", async () => {
   const { html } = await render("/launch-checklist");
   assert.match(html, /<meta name="robots" content="noindex, nofollow"/);
+});
+
+test("ArtBlossom lists editions by year and each edition has a gallery and the full album", async () => {
+  const series = await render("/artblossom");
+  assert.match(series.html, /href="\/artblossom\/edition-01"/);
+  assert.match(series.html, /class="edition-year-label">2026</);
+  const { html } = await render("/artblossom/edition-01");
+  assert.equal(html.match(/class="hang-work"/g)?.length, 12);
+  assert.match(html, /drive\.google\.com\/drive\/folders\/1VloAXiRwXns6thugi4Q5SurIidVk2ngs/);
+  assert.match(html, /See all 50 photos/);
+});
+
+test("unknown ArtBlossom editions return 404", async () => {
+  const { response } = await render("/artblossom/edition-99");
+  assert.equal(response.status, 404);
 });

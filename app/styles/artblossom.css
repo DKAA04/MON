@@ -1,0 +1,214 @@
+/* ArtBlossom: the series page, edition pages, gallery and photo viewer.
+   The exhibition opening, hang layout and initiative band live in pages.css. */
+
+.exhibition-edition {
+  display: block;
+  margin-top: var(--space-3);
+  font-family: var(--font-display);
+  font-size: var(--type-title);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.1;
+  text-transform: none;
+  color: var(--fg-muted);
+}
+.exhibition-intro { display: flex; flex-direction: column; gap: var(--space-3); }
+.series-tagline { font-family: var(--font-display); font-size: var(--type-lead); font-style: italic; color: var(--accent); }
+
+/* ---------- Latest edition cover ---------- */
+.series-cover { display: grid; gap: var(--space-6) var(--gutter); padding-block: var(--space-8) var(--space-10); }
+.series-cover-image img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.series-cover-body { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); }
+.series-cover-body h2 { font-size: var(--type-section); line-height: 1; }
+.series-cover-body h2 em { color: var(--accent); }
+[data-mode="active"] .series-cover-body h2 em { color: var(--fuchsia); }
+.series-cover-meta { font-size: var(--type-small); color: var(--fg-muted); }
+.series-strip { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--gutter); }
+.series-strip a { display: block; }
+.series-strip img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; transition: opacity var(--time-hover); }
+.series-strip a:hover img { opacity: 0.85; }
+@media (min-width: 768px) { .series-strip { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 1024px) {
+  .series-cover { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: end; }
+  .series-cover-image { grid-column: 1 / 9; }
+  .series-cover-body { grid-column: 9 / -1; padding-bottom: var(--space-2); }
+  .series-strip { grid-column: 1 / -1; }
+}
+
+/* ---------- Editions by year ---------- */
+.editions { padding-bottom: var(--section); }
+.edition-year { display: grid; gap: var(--space-4) var(--gutter); padding-block: var(--space-6); border-bottom: 1px solid var(--rule); }
+.edition-year-label {
+  font-family: var(--h-font);
+  font-weight: var(--h-weight);
+  text-transform: var(--h-case);
+  font-size: var(--type-section);
+  letter-spacing: var(--h-track);
+  line-height: 1;
+}
+.edition-next .edition-year-label { color: var(--fg-muted); font-style: italic; }
+[data-mode="active"] .edition-next .edition-year-label { font-style: normal; color: var(--chartreuse); }
+.edition-next-body { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); }
+.edition-next-body h3 { font-size: var(--type-title); }
+.edition-next-body p { max-width: 32em; color: var(--fg-muted); }
+.edition-list { display: flex; flex-direction: column; }
+.edition-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-3) var(--space-5);
+  padding-block: var(--space-4);
+  border-top: 1px solid var(--rule);
+}
+.edition-row:first-child { padding-top: 0; border-top: 0; }
+.edition-number { font-family: var(--font-display); font-size: clamp(2.5rem, 4vw, 4rem); font-style: italic; line-height: 0.9; color: var(--accent); }
+[data-mode="active"] .edition-number { font-family: var(--font-condensed); font-style: normal; font-weight: 700; color: var(--fuchsia); }
+.edition-row-body { display: flex; flex-direction: column; gap: var(--space-1); }
+.edition-row-body h4 { font-size: var(--type-title); }
+/* The whole row is clickable through the title link. */
+.edition-row-body h4 a::after { content: ""; position: absolute; inset: 0; }
+.edition-row:hover h4 a { color: var(--accent); }
+.edition-row-meta, .edition-row-format { font-size: var(--type-small); }
+.edition-row-format { color: var(--fg-muted); }
+.edition-row-photos {
+  margin-top: var(--space-2);
+  font-family: var(--font-condensed);
+  font-size: var(--type-label);
+  font-weight: 700;
+  letter-spacing: var(--track-meta);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.edition-row-image { grid-column: 1 / -1; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.edition-row-image.plate { display: grid; place-items: center; }
+@media (min-width: 768px) {
+  .edition-row { grid-template-columns: 80px minmax(0, 1fr) minmax(0, 280px); align-items: start; }
+  .edition-row-image { grid-column: 3; }
+}
+@media (min-width: 1024px) {
+  .edition-year { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .edition-year > .edition-year-label { grid-column: 1 / 4; }
+  .edition-year > .edition-list, .edition-year > .edition-next-body { grid-column: 4 / -1; }
+  .edition-row { grid-template-columns: 96px minmax(0, 1fr) minmax(0, 360px); }
+}
+
+/* ---------- Gallery ---------- */
+.exhibition-gallery { padding-top: var(--space-9); }
+.gallery-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-6);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--rule-strong);
+}
+.gallery-head h2 { font-size: var(--type-section); line-height: 1; }
+.gallery-head h2 em { color: var(--accent); }
+[data-mode="active"] .gallery-head h2 em { color: var(--fuchsia); }
+.gallery-head p { max-width: 30em; color: var(--fg-muted); font-size: var(--type-small); }
+.exhibition-gallery .hang { padding-bottom: var(--space-9); }
+.hang-work a { display: block; overflow: hidden; cursor: zoom-in; }
+.hang-work a img { display: block; width: 100%; height: auto; transition: transform 600ms var(--ease-enter); }
+.hang-work a:hover img { transform: scale(1.02); }
+@media (prefers-reduced-motion: reduce) { .hang-work a:hover img { transform: none; } }
+
+/* ---------- Full album ---------- */
+.album-link {
+  display: grid;
+  gap: var(--space-3) var(--gutter);
+  align-items: center;
+  padding-block: var(--space-7);
+  border-top: 2px solid var(--fuchsia);
+  border-bottom: 1px solid var(--rule);
+}
+.album-count { font-family: var(--font-display); font-size: var(--type-title); }
+.album-count strong { margin-right: var(--space-2); font-size: var(--type-section); font-weight: 400; line-height: 1; color: var(--accent); }
+[data-mode="active"] .album-count { font-family: var(--font-condensed); font-weight: 700; text-transform: uppercase; }
+[data-mode="active"] .album-count strong { font-weight: 700; color: var(--chartreuse); }
+.album-link .button { justify-self: start; gap: var(--space-3); }
+.album-note { font-size: var(--type-caption); color: var(--fg-muted); }
+@media (min-width: 1024px) {
+  .album-link { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .album-link > .label { grid-column: 1 / 4; }
+  .album-link > .album-count { grid-column: 4 / 8; }
+  .album-link > .button { grid-column: 8 / -1; justify-self: end; }
+  .album-link > .album-note { grid-column: 8 / -1; text-align: right; }
+}
+
+/* ---------- Reach figures ---------- */
+.edition-reach { padding-block: var(--space-9); }
+.edition-reach dl { display: grid; gap: var(--space-5) var(--gutter); margin-top: var(--space-4); }
+.edition-reach dl > div { display: flex; flex-direction: column-reverse; gap: var(--space-2); padding-top: var(--space-3); border-top: 1px solid var(--rule-strong); }
+.edition-reach dd {
+  font-family: var(--h-font);
+  font-weight: var(--h-weight);
+  font-size: var(--type-page);
+  letter-spacing: var(--h-track);
+  line-height: 1;
+}
+.edition-reach-note { margin-top: var(--space-4); font-size: var(--type-caption); color: var(--fg-muted); }
+@media (min-width: 768px) { .edition-reach dl { grid-template-columns: repeat(3, 1fr); } }
+
+.edition-pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-4); padding-block: var(--space-6) var(--space-9); border-top: 1px solid var(--rule); }
+.edition-placeholder { display: grid; gap: var(--space-4); padding-block: var(--space-8); }
+.edition-placeholder .plate { max-width: 720px; aspect-ratio: 3 / 2; }
+
+/* ---------- Photo viewer ---------- */
+.lightbox {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--rich-black);
+  color: var(--raw);
+  --fg: var(--raw);
+  --fg-muted: var(--stone);
+  --focus: var(--chartreuse);
+}
+.lightbox::backdrop { background: rgb(10 10 10 / 0.92); }
+.lightbox-inner {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100%;
+  padding: var(--space-3) var(--margin) calc(var(--space-3) + env(safe-area-inset-bottom));
+}
+.lightbox-bar, .lightbox-nav { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+.lightbox-count { font-family: var(--font-condensed); font-size: var(--type-label); font-weight: 700; letter-spacing: var(--track-meta); }
+.lightbox button {
+  min-height: 44px;
+  padding: 0 var(--space-2);
+  background: none;
+  border: 0;
+  color: var(--raw);
+  font-family: var(--font-condensed);
+  font-size: var(--type-nav);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.lightbox button:hover { color: var(--chartreuse); }
+.lightbox-figure { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-3); min-height: 0; }
+.lightbox-figure img { width: auto; height: auto; max-width: 100%; max-height: calc(100% - 2.5rem); object-fit: contain; }
+.lightbox-figure figcaption { font-family: var(--font-display); font-size: var(--type-lead); font-style: italic; }
+
+/* Edition gallery: alternating pairs, landscape + portrait, then portrait +
+   landscape. Order photos L P P L L P P L… in artblossom.ts to match. */
+@media (min-width: 768px) {
+  .exhibition-gallery .hang > .hang-work { padding-top: 0; align-self: center; }
+  .exhibition-gallery .hang > .hang-work:nth-child(4n + 1) { grid-column: 1 / 6; }
+  .exhibition-gallery .hang > .hang-work:nth-child(4n + 2) { grid-column: 6 / -1; }
+  .exhibition-gallery .hang > .hang-work:nth-child(4n + 3) { grid-column: 1 / 4; }
+  .exhibition-gallery .hang > .hang-work:nth-child(4n + 4) { grid-column: 4 / -1; }
+}
+@media (min-width: 1024px) {
+  .exhibition-gallery .hang > .hang-work:nth-child(4n + 1) { grid-column: 1 / 8; }
+  .exhibition-gallery .hang > .hang-work:nth-child(4n + 2) { grid-column: 9 / -1; }
+  .exhibition-gallery .hang > .hang-work:nth-child(4n + 3) { grid-column: 2 / 6; }
+  .exhibition-gallery .hang > .hang-work:nth-child(4n + 4) { grid-column: 7 / -1; }
+}

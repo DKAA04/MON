@@ -23,7 +23,8 @@ Visitors switch with the Calm / Active control in the header. The choice is reme
 | `/events/<slug>` | Event details, registration and calendar export |
 | `/programs` | What we do: the four pillars |
 | `/journal` | The MON Journal (archive) |
-| `/artblossom` | ArtBlossom × MON recap |
+| `/artblossom` | ArtBlossom: every edition, by year |
+| `/artblossom/<edition>` | One edition: details, photo gallery, link to the full album |
 | `/contact` | Join us: ways to take part and the contact form |
 | `/shop` | Shop (in development) |
 
@@ -54,6 +55,7 @@ Most content changes happen in `app/content/`, with no layout code involved:
 | Events, dates and sign-up links | `app/content/events.ts` |
 | Founder's note text | `app/content/founder.ts` |
 | Journal entries | `app/content/journal.ts` |
+| ArtBlossom editions and photos | `app/content/artblossom.ts` |
 | The four pillars | `app/content/pillars.ts` |
 | Email, WhatsApp, social links, campuses | `app/content/site.ts` |
 | Colours, fonts and both experiences | `app/styles/tokens.css` |

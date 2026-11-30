@@ -87,7 +87,13 @@ export const events: MonEvent[] = [
     where: "KU Leuven Brussels Campus, Hermes 1.119",
     campus: "ku-leuven-brussels",
     city: "Brussels",
-    archive: "/artblossom",
+    archive: "/artblossom/edition-01",
+    poster: {
+      src: "/images/artblossom/edition-01/artists-with-their-work-800.webp",
+      width: 800,
+      height: 533,
+      alt: "Two students smiling and holding up their paintings at ArtBlossom.",
+    },
     plate: { tone: "fuchsia", top: "ArtBlossom", word: "18.05" },
   },
 ];

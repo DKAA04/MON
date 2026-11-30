@@ -6,6 +6,7 @@ import "./styles/base.css";
 import "./styles/chrome.css";
 import "./styles/home.css";
 import "./styles/pages.css";
+import "./styles/artblossom.css";
 import "./styles/longform.css";
 import "./styles/motion.css";
 

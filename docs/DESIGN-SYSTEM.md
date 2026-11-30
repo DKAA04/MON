@@ -28,11 +28,13 @@ Adobe Fonts kit `frd4tgm`: IvyPresto Headline (400/700 with italics), Acumin Pro
 ## Components
 - `editorial/`: `Spark`, `Moon`, `Logo` (transparent ink/raw derivatives of the official PNGs; the originals are untouched), `Folio`, `PageOpener`, `ArrowLink`, `ExternalLink`, `Portrait`, `CroppedWordmark`, `RevealController`.
 - `events/EventParts.tsx`: `EventRow`, `EventVisual`, `DateBlock`, `PillarTag`, `RegisterButton`, `CalendarLinks` (.ics download and Google Calendar).
+- `artblossom/Gallery.tsx`: photo hang plus a full-screen viewer (native `<dialog>`; arrow keys, Escape, focus return).
 - `longform/TableOfContents.tsx`: sticky section index with active-section marking.
 
 ## Content (`app/content/`)
 - `events.ts`: confirmed events only. Upcoming, in planning and past are derived from the dates. Each event gets `/events/<slug>` automatically.
 - `founder.ts`: the founder's note. Paste the original paragraphs and confirm the name, and the site renders them.
+- `artblossom.ts`: ArtBlossom editions. Each edition gets `/artblossom/<slug>` and appears on `/artblossom`, grouped by year. Photos go in `public/images/artblossom/<slug>/` as `<name>-1600.webp` and `<name>-800.webp`; the gallery hangs them in landscape/portrait pairs, so order them L P P L.
 - `journal.ts`: archive entries. `pillars.ts`: the four pillars. `site.ts`: contact details and campuses (a campus selector appears only once there is more than one active campus).
 
 ## Motion (`app/styles/motion.css`)
