@@ -183,6 +183,8 @@
 .event-row-visual { display: block; overflow: hidden; max-width: 420px; }
 .event-row-visual .event-visual { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; transition: transform 700ms var(--ease-enter), filter 400ms; }
 .event-row:hover .event-row-visual .event-visual { transform: scale(1.035); }
+/* Posters carry their title at the top: keep it in the crop. */
+.event-row-visual .event-poster { object-position: 50% 12%; }
 .event-row-body { display: flex; flex-direction: column; gap: var(--space-3); }
 .event-row-title { font-size: var(--type-secondary); }
 .event-row-title a { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size var(--time-nav) var(--ease-standard); }

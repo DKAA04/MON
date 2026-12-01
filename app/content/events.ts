@@ -73,6 +73,28 @@ export const events: MonEvent[] = [
     plate: { tone: "raw", top: "Brussels", word: "Game Night" },
   },
   {
+    slug: "pub-crawl",
+    title: "MON Pub Crawl",
+    pillar: "connect",
+    format: "Pub crawl",
+    summary: "A night out in central Brussels. We met at Scott’s Pub and walked to each next stop together.",
+    body: [
+      "Come solo or bring a friend: we met at Scott’s Pub and walked to the next stop together.",
+      "Anyone joining later followed @mon.brussels on Instagram, where our Stories shared each next stop live.",
+    ],
+    start: "2026-11-20T21:00:00+01:00",
+    when: "Friday, 20 November 2026 · from 21:00",
+    where: "Scott’s Pub, Rue Montagne aux Herbes Potagères 2, 1000 Brussels",
+    city: "Brussels",
+    poster: {
+      src: "/images/events/pub-crawl.jpg",
+      width: 1080,
+      height: 1080,
+      alt: "Poster: MON Pub Crawl. Friday 20 November, 9 PM. Meet at Scott’s Pub, Rue Montagne aux Herbes Potagères 2, 1000 Brussels. Follow MON.brussels and check our Stories for each next stop. Three people walk down a pink-lit Brussels street at night.",
+    },
+    plate: { tone: "ink", top: "Brussels", word: "Pub Crawl" },
+  },
+  {
     slug: "artblossom",
     title: "ArtBlossom × MON",
     pillar: "create",

@@ -100,7 +100,7 @@ export function EventRow({ event, heading: Heading = "h3" }: { event: MonEvent; 
       <div className="event-row-actions">
         <RegisterButton event={event} />
         <Link className="arrow-link" href={`/events/${event.slug}`}>
-          <span>{status === "Past event" ? "See the recap" : "Event details"}</span><span aria-hidden="true">→</span>
+          <span>{status === "Past event" && event.archive ? "See the recap" : "Event details"}</span><span aria-hidden="true">→</span>
         </Link>
       </div>
     </article>

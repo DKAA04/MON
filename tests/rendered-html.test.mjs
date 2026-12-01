@@ -45,6 +45,7 @@ const routes = [
   ["/events/friendsgiving", /MON Friendsgiving/],
   ["/events/game-night", /The date, place and registration link will appear here once confirmed\./],
   ["/events/artblossom", /This event has taken place\./],
+  ["/events/pub-crawl", /This event has taken place\./],
   ["/journal", /A record of what we/],
   ["/artblossom", /The next edition is in the works./],
   ["/artblossom/edition-01", /Hermes 1.119/],
@@ -114,4 +115,12 @@ test("the MON Instagram is linked from the footer and contact page", async () =>
   }
   const { html } = await render("/contact");
   assert.doesNotMatch(html, /Official pages coming soon/);
+});
+
+test("past events are listed newest first, with the pub crawl poster", async () => {
+  const { html } = await render("/events");
+  const crawl = html.indexOf('href="/events/pub-crawl"');
+  const artblossom = html.indexOf('href="/events/artblossom"');
+  assert.ok(crawl > -1 && artblossom > -1 && crawl < artblossom, "pub crawl (Nov) before ArtBlossom (May)");
+  assert.match(html, /\/images\/events\/pub-crawl\.jpg/);
 });
