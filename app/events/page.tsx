@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLink, Folio, PageOpener } from "../components/editorial";
+import { ArrowLink, ExternalLink, Folio, PageOpener } from "../components/editorial";
 import { EventRow } from "../components/events/EventParts";
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
@@ -58,6 +58,7 @@ export default function EventsPage() {
               <p>We’re planning more ways to create, connect, move and grow. Dates and registration details will be added once confirmed.</p>
               <div className="actions">
                 <Link className="button" href="/contact?reason=events">Get event updates</Link>
+                <ExternalLink href={site.instagram.href}>{`Follow ${site.instagram.label}`}</ExternalLink>
                 <ArrowLink href="/journal">Explore past events</ArrowLink>
               </div>
             </div>

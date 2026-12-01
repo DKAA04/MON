@@ -32,6 +32,7 @@ export function SiteFooter() {
           <h2>Connect</h2>
           <a href={`mailto:${site.email}`}>{site.email}</a>
           <a href={site.whatsapp.href} target="_blank" rel="noopener noreferrer">WhatsApp<span className="sr-only"> (opens in a new tab)</span></a>
+          <a href={site.instagram.href} target="_blank" rel="noopener noreferrer">Instagram {site.instagram.label}<span className="sr-only"> (opens in a new tab)</span></a>
           <a href={site.artblossomInstagram.href} target="_blank" rel="noopener noreferrer">ArtBlossom Instagram<span className="sr-only"> (opens in a new tab)</span></a>
           <Link href="/about#boundaries">What MON is not</Link>
         </nav>

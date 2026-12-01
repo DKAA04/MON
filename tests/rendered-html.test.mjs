@@ -106,3 +106,12 @@ test("unknown ArtBlossom editions return 404", async () => {
   const { response } = await render("/artblossom/edition-99");
   assert.equal(response.status, 404);
 });
+
+test("the MON Instagram is linked from the footer and contact page", async () => {
+  for (const path of ["/", "/contact"]) {
+    const { html } = await render(path);
+    assert.match(html, /href="https:\/\/www\.instagram\.com\/mon\.brussels\/"/);
+  }
+  const { html } = await render("/contact");
+  assert.doesNotMatch(html, /Official pages coming soon/);
+});

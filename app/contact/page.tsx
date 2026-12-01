@@ -79,8 +79,8 @@ export default async function ContactPage({
                   <dd><a href={site.artblossomInstagram.href} target="_blank" rel="noopener noreferrer">{site.artblossomInstagram.label}<span className="sr-only"> (opens in a new tab)</span></a></dd>
                 </div>
                 <div>
-                  <dt>MON Instagram &amp; LinkedIn</dt>
-                  <dd>Official pages coming soon</dd>
+                  <dt>MON on Instagram</dt>
+                  <dd><a href={site.instagram.href} target="_blank" rel="noopener noreferrer">{site.instagram.label}<span className="sr-only"> (opens in a new tab)</span></a></dd>
                 </div>
               </dl>
             </div>

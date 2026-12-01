@@ -15,8 +15,7 @@ export const site = {
     label: "Team Interests & Involvement Form",
   },
   artblossomInstagram: { href: "https://www.instagram.com/artblossom.collective/", label: "@artblossom.collective" },
-  /** The MON Instagram handle is not confirmed yet (the Friendsgiving poster shows @mon.brussels). Set it here once approved. */
-  instagram: null as null | { href: string; label: string },
+  instagram: { href: "https://www.instagram.com/mon.brussels/", label: "@mon.brussels" },
   timeZone: "Europe/Brussels",
 };
 

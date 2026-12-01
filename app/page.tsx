@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLink, CroppedWordmark, Folio, Portrait, Spark } from "./components/editorial";
+import { ArrowLink, CroppedWordmark, ExternalLink, Folio, Portrait, Spark } from "./components/editorial";
 import { CalendarLinks, EventRow, EventVisual, PillarTag, RegisterButton } from "./components/events/EventParts";
 import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";
@@ -285,7 +285,10 @@ export default function Home() {
           <div className="wrap">
             <Folio label="Join the MON community" meta={site.places} />
             <h2 id="closing-title">Every spark starts small.</h2>
-            <ArrowLink href="/contact" className="arrow-link-lead">Start a conversation</ArrowLink>
+            <div className="actions">
+              <ArrowLink href="/contact" className="arrow-link-lead">Start a conversation</ArrowLink>
+              <ExternalLink href={site.instagram.href} className="arrow-link arrow-link-lead">{`Follow ${site.instagram.label}`}</ExternalLink>
+            </div>
           </div>
         </section>
       </main>

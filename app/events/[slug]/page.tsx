@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLink } from "../../components/editorial";
+import { ArrowLink, ExternalLink } from "../../components/editorial";
 import { CalendarLinks, DateBlock, EventVisual, PillarTag, RegisterButton } from "../../components/events/EventParts";
 import { SiteFooter } from "../../components/SiteFooter";
 import { SiteHeader } from "../../components/SiteHeader";
 import { eventStatus, events, getEvent, type MonEvent } from "../../content/events";
 import { pillarById } from "../../content/pillars";
-import { campusName } from "../../content/site";
+import { campusName, site } from "../../content/site";
 
 // Event status (upcoming / past) depends on today's date, so refresh hourly.
 export const revalidate = 3600;
@@ -45,7 +45,7 @@ function structuredData(event: MonEvent) {
     eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     location: { "@type": "Place", name: event.where, address: { "@type": "PostalAddress", addressLocality: event.city, addressCountry: "BE" } },
-    organizer: { "@type": "Organization", name: "Mind Over Numb" },
+    organizer: { "@type": "Organization", name: "Mind Over Numb", sameAs: [site.instagram.href] },
   };
 }
 
@@ -111,6 +111,7 @@ export default async function EventPage({ params }: Params) {
               <div className="event-register">
                 <p>This event is being planned. The date, place and registration link will appear here once confirmed.</p>
                 <Link className="button" href="/contact?reason=events">Get event updates</Link>
+                <ExternalLink href={site.instagram.href}>{`Follow ${site.instagram.label} for the date`}</ExternalLink>
               </div>
             ) : null}
 
