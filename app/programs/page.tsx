@@ -25,7 +25,14 @@ function Details({ items }: { items: string[] }) {
 
 /** Real events linked to a pillar, newest first. */
 function Related({ id }: { id: PillarId }) {
-  const related = events.filter((event) => event.pillar === id);
+  // A recurring activity is listed once, linking to its Regulars entry.
+  const seen = new Set<string>();
+  const related = events
+    .filter((event) => event.pillar === id)
+    .filter((event) => !event.series || (!seen.has(event.series) && seen.add(event.series)))
+    .map((event) => event.series
+      ? { slug: event.series, title: event.title, href: `/events#${event.series}`, status: "Regular" }
+      : { slug: event.slug, title: event.title, href: `/events/${event.slug}`, status: eventStatus(event) });
   if (!related.length) return null;
   return (
     <div className="related">
@@ -33,9 +40,9 @@ function Related({ id }: { id: PillarId }) {
       <ul>
         {related.map((event) => (
           <li key={event.slug}>
-            <Link href={`/events/${event.slug}`}>
+            <Link href={event.href}>
               <span>{event.title}</span>
-              <span className="related-status">{eventStatus(event)}</span>
+              <span className="related-status">{event.status}</span>
             </Link>
           </li>
         ))}

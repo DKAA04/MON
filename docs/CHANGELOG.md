@@ -4,6 +4,7 @@
 - New edition pages at `/artblossom/<slug>` (first: `/artblossom/edition-01`): details, 12 selected photographs with a full-screen viewer, a link to the full album of 50 on Google Drive, and Instagram reach figures from the platform's insights.
 - Photos come from the shared "ArtBlossom First Edition Pictures" Drive folder, converted to WebP (1600 and 800 px) without camera metadata.
 - The journal cover and the ArtBlossom event now use a real photograph and link to the edition page.
+- Regulars: recurring activities live in `app/content/series.ts`; each date becomes its own event page. First regular: the MON Bake Sale (Hermes 1, 12:00–16:00), dates 26 November and 1 December 2026, shown under a new Regulars section on What's on. Events on the day are labelled "Today"; events without a sign-up link say "No sign-up needed".
 - Past event added: MON Pub Crawl, Friday 20 November 2026 from 21:00, starting at Scott's Pub (poster at `public/images/events/pub-crawl.jpg`). Past events without a recap now say "Event details" instead of "See the recap".
 - MON Instagram (@mon.brussels) linked from the footer, homepage closing, Join us (replacing "Official pages coming soon"), What's on and events in planning; added to event structured data.
 - Recruitment: the Team Interests & Involvement Form is linked from the homepage, Join us, the footer, Who we are and What we do.

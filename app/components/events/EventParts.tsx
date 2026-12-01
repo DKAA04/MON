@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { dateParts, eventStatus, googleCalendarHref, icsHref, type MonEvent } from "../../content/events";
+import { dateParts, eventStatus, googleCalendarHref, icsHref, statusLabel, type MonEvent } from "../../content/events";
 import { pillarById } from "../../content/pillars";
 import { ExternalLink, Spark } from "../editorial";
 
@@ -87,7 +87,8 @@ export function EventRow({ event, heading: Heading = "h3" }: { event: MonEvent; 
       <div className="event-row-body">
         <div className="event-row-tags">
           <PillarTag event={event} />
-          <span className="status-tag">{status}</span>
+          <span className="status-tag" data-status={statusLabel(event)}>{statusLabel(event)}</span>
+          {event.series ? <span className="series-tag">Regular</span> : null}
         </div>
         <Heading className="event-row-title"><Link href={`/events/${event.slug}`}>{event.title}</Link></Heading>
         <p>{event.summary}</p>

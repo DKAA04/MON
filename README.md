@@ -53,6 +53,7 @@ Most content changes happen in `app/content/`, with no layout code involved:
 | What | File |
 |---|---|
 | Events, dates and sign-up links | `app/content/events.ts` |
+| Recurring activities (e.g. Bake Sale) and their dates | `app/content/series.ts` |
 | Founder's note text | `app/content/founder.ts` |
 | Journal entries | `app/content/journal.ts` |
 | ArtBlossom editions and photos | `app/content/artblossom.ts` |

@@ -4,7 +4,9 @@ import { ArrowLink, ExternalLink, Folio, PageOpener } from "../components/editor
 import { EventRow } from "../components/events/EventParts";
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
-import { pastEvents, plannedEvents, upcomingEvents } from "../content/events";
+import { eventStatus, pastEvents, plannedEvents, seriesDates, statusLabel, upcomingEvents } from "../content/events";
+import { pillarById } from "../content/pillars";
+import { series } from "../content/series";
 import { site } from "../content/site";
 
 // Event status (upcoming / past) depends on today's date, so refresh hourly.
@@ -39,6 +41,7 @@ export default function EventsPage() {
         >
           <nav className="opener-index" aria-label="On this page">
             <a href="#upcoming">Upcoming</a>
+            {series.length ? <a href="#regulars">Regulars</a> : null}
             {planned.length ? <a href="#planning">In planning</a> : null}
             {past.length ? <a href="#past">Past events</a> : null}
           </nav>
@@ -64,6 +67,64 @@ export default function EventsPage() {
             </div>
           )}
         </section>
+
+        {series.length ? (
+          <section className="wrap events-group regulars" id="regulars" aria-labelledby="regulars-title">
+            <Folio label="Regulars" meta="Recurring activities" />
+            <h2 id="regulars-title" className="sr-only">Regular activities</h2>
+            {series.map((item) => {
+              const dates = seriesDates(item.slug);
+              const next = dates.find((date) => eventStatus(date) === "Upcoming");
+              const previous = dates.filter((date) => eventStatus(date) === "Past event").reverse();
+              return (
+                <article className="regular" id={item.slug} key={item.slug} data-pillar={item.pillar} aria-labelledby={`${item.slug}-title`}>
+                  {item.poster ? (
+                    <img className="regular-poster" src={item.poster.src} alt={item.poster.alt} width={item.poster.width} height={item.poster.height} loading="lazy" decoding="async" />
+                  ) : null}
+                  <div className="regular-body">
+                    <p className="regular-meta">
+                      <span className="pillar-tag" data-pillar={item.pillar}>{pillarById(item.pillar).title}</span>
+                      <span>{item.cadence}</span>
+                    </p>
+                    <h3 id={`${item.slug}-title`}>{item.title.replace(/^MON /, "")}</h3>
+                    <p className="regular-tagline">{item.tagline}</p>
+                    <p>{item.summary}</p>
+                    {item.menu ? (
+                      <ul className="regular-menu" aria-label={item.menu.label}>
+                        {item.menu.items.map((food) => <li key={food}>{food}</li>)}
+                      </ul>
+                    ) : null}
+                    <dl className="facts">
+                      <div><dt>Where</dt><dd>{item.where}</dd></div>
+                      <div><dt>Hours</dt><dd>{item.startTime}–{item.endTime}</dd></div>
+                    </dl>
+                    <div className="regular-next">
+                      <p className="label label-accent">Next date</p>
+                      {next ? (
+                        <Link className="regular-next-link" href={`/events/${next.slug}`}>
+                          <span>{next.when}</span>
+                          <span className="status-tag" data-status={statusLabel(next)}>{statusLabel(next)}</span>
+                        </Link>
+                      ) : (
+                        <p>To be announced. <a href={site.instagram.href} target="_blank" rel="noopener noreferrer">Follow {site.instagram.label}<span className="sr-only"> (opens in a new tab)</span></a> for the next one.</p>
+                      )}
+                    </div>
+                    {previous.length ? (
+                      <div className="regular-past">
+                        <p className="label">Previous dates</p>
+                        <ul>
+                          {previous.map((date) => (
+                            <li key={date.slug}><Link href={`/events/${date.slug}`}>{date.when.replace(/ · .*/, "")}</Link></li>
+                          ))}
+                        </ul>
+                      </div>
+                    ) : null}
+                  </div>
+                </article>
+              );
+            })}
+          </section>
+        ) : null}
 
         {planned.length ? (
           <section className="wrap events-group" id="planning" aria-labelledby="planning-title">

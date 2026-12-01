@@ -5,7 +5,8 @@ import { ArrowLink, ExternalLink } from "../../components/editorial";
 import { CalendarLinks, DateBlock, EventVisual, PillarTag, RegisterButton } from "../../components/events/EventParts";
 import { SiteFooter } from "../../components/SiteFooter";
 import { SiteHeader } from "../../components/SiteHeader";
-import { eventStatus, events, getEvent, type MonEvent } from "../../content/events";
+import { eventStatus, events, getEvent, seriesDates, statusLabel, type MonEvent } from "../../content/events";
+import { getSeries } from "../../content/series";
 import { pillarById } from "../../content/pillars";
 import { campusName, site } from "../../content/site";
 
@@ -57,6 +58,8 @@ export default async function EventPage({ params }: Params) {
   const pillar = pillarById(event.pillar);
   const data = structuredData(event);
   const campus = campusName(event.campus);
+  const recurring = event.series ? getSeries(event.series) : undefined;
+  const allDates = recurring ? seriesDates(recurring.slug) : [];
 
   return (
     <>
@@ -75,7 +78,8 @@ export default async function EventPage({ params }: Params) {
           <div className="event-detail-head">
             <div className="event-row-tags">
               <PillarTag event={event} />
-              <span className="status-tag">{status}</span>
+              <span className="status-tag" data-status={statusLabel(event)}>{statusLabel(event)}</span>
+              {event.series ? <span className="series-tag">Regular</span> : null}
             </div>
             <h1 id="event-title">{event.title}</h1>
             <p className="event-detail-lead">{event.summary}</p>
@@ -97,12 +101,24 @@ export default async function EventPage({ params }: Params) {
             </dl>
 
             {event.body.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            {recurring?.menu ? (
+              <div className="event-menu">
+                <p className="label label-accent">{recurring.menu.label}</p>
+                <ul>{recurring.menu.items.map((item) => <li key={item}>{item}</li>)}</ul>
+              </div>
+            ) : null}
             {event.note && status === "Upcoming" ? <p><strong>{event.note}</strong></p> : null}
 
             {status === "Upcoming" ? (
               <div className="event-register">
-                <RegisterButton event={event} className="button-wide" />
-                <p className="lf-small">Registration opens in a Google Form in a new tab.</p>
+                {event.signUp ? (
+                  <>
+                    <RegisterButton event={event} className="button-wide" />
+                    <p className="lf-small">Registration opens in a Google Form in a new tab.</p>
+                  </>
+                ) : (
+                  <p className="event-dropin"><strong>No sign-up needed.</strong> Just drop by.</p>
+                )}
                 <CalendarLinks event={event} />
               </div>
             ) : null}
@@ -120,6 +136,25 @@ export default async function EventPage({ params }: Params) {
                 <p>This event has taken place.</p>
                 {event.archive ? <Link className="button" href={event.archive}>Read the recap</Link> : null}
               </div>
+            ) : null}
+
+            {recurring ? (
+              <section className="event-series" aria-labelledby="series-title">
+                <p className="label label-accent">A MON regular · {recurring.cadence}</p>
+                <h2 id="series-title">Every date</h2>
+                <ol className="series-dates">
+                  {allDates.map((item) => (
+                    <li key={item.slug}>
+                      <Link href={`/events/${item.slug}`} aria-current={item.slug === event.slug ? "page" : undefined}>
+                        <span>{item.when}</span>
+                        <span className="series-date-status">{statusLabel(item)}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ol>
+                <p className="lf-small">New dates are announced on Instagram first.</p>
+                <ExternalLink href={site.instagram.href}>{`Follow ${site.instagram.label}`}</ExternalLink>
+              </section>
             ) : null}
 
             <div className="event-contact">

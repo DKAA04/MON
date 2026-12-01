@@ -124,3 +124,21 @@ test("past events are listed newest first, with the pub crawl poster", async () 
   assert.ok(crawl > -1 && artblossom > -1 && crawl < artblossom, "pub crawl (Nov) before ArtBlossom (May)");
   assert.match(html, /\/images\/events\/pub-crawl\.jpg/);
 });
+
+test("the Bake Sale is a regular: one page per date, listed under Regulars", async () => {
+  const list = await render("/events");
+  assert.match(list.html, /id="regulars"/);
+  assert.match(list.html, /\/images\/events\/bake-sale\.jpg/);
+  const past = await render("/events/bake-sale-2026-11-26");
+  assert.equal(past.response.status, 200);
+  assert.match(past.html, /Thursday, 26 November 2026/);
+  assert.match(past.html, /This event has taken place\./);
+  assert.match(past.html, /href="\/events\/bake-sale-2026-12-01"/, "links to the other dates");
+  const day = await render("/events/bake-sale-2026-12-01");
+  assert.match(day.html, /Hermes 1 · Inside the main entrance/);
+  assert.match(day.html, /"startDate":"2026-12-01T12:00:00\+01:00"/);
+  if (Date.now() < Date.parse("2026-12-01T16:00:00+01:00")) {
+    assert.match(day.html, /No sign-up needed\./);
+    assert.doesNotMatch(day.html, /Registration opens in a Google Form/);
+  }
+});
