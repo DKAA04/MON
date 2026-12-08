@@ -100,7 +100,7 @@ test("ArtBlossom lists editions by year and each edition has a gallery and the f
   const { html } = await render("/artblossom/edition-01");
   assert.equal(html.match(/class="hang-work"/g)?.length, 12);
   assert.match(html, /drive\.google\.com\/drive\/folders\/1VloAXiRwXns6thugi4Q5SurIidVk2ngs/);
-  assert.match(html, /See all 50 photos/);
+  assert.match(html, /See all 90 photos/);
 });
 
 test("unknown ArtBlossom editions return 404", async () => {

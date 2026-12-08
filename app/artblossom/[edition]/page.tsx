@@ -14,6 +14,7 @@ import {
   editionsNewestFirst,
   getEdition,
   photoSrc,
+  type ArtBlossomPhoto,
 } from "../../content/artblossom";
 
 type Params = { params: Promise<{ edition: string }> };
@@ -46,14 +47,16 @@ export default async function EditionPage({ params }: Params) {
   const position = ordered.findIndex((item) => item.slug === edition.slug);
   const newer = ordered[position - 1];
   const older = ordered[position + 1];
-  const photos = edition.photos.map((photo) => ({
+  const toGalleryPhoto = (photo: ArtBlossomPhoto) => ({
     src: photoSrc(edition, photo.name, 1600),
     thumb: photoSrc(edition, photo.name, 800),
     width: photo.width,
     height: photo.height,
     alt: photo.alt,
     caption: photo.caption,
-  }));
+  });
+  const photos = edition.photos.map(toGalleryPhoto);
+  const domePhotos = [...photos, ...(edition.moreFromTheDay ?? []).map(toGalleryPhoto)];
 
   return (
     <>
@@ -91,7 +94,7 @@ export default async function EditionPage({ params }: Params) {
               <h2 id="gallery-title">From the <em>floor</em>.</h2>
               <p>A selection of {photos.length} photographs from the day.{edition.album ? ` The full album has ${edition.album.count}.` : ""}</p>
             </div>
-            <PhotoDome photos={photos} />
+            <PhotoDome photos={domePhotos} label={`${domePhotos.length} photographs from ArtBlossom ${edition.year}`} />
             <Gallery photos={photos} label={`Photographs from ArtBlossom ${edition.year}`} />
             {edition.album ? (
               <div className="wrap album-link">

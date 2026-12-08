@@ -116,25 +116,36 @@
 
 /* ---------- Photo dome ----------
    The visitor stands at the centre of a sphere of photos (see PhotoDome.tsx).
-   perspective equals the radius, so the camera sits exactly at the centre. */
+   perspective equals the radius, so the camera sits exactly at the centre.
+   Always dark, in both experiences: the photos glow out of the black. */
 .dome {
   --dome-r: 480px;
   --dome-tile: calc(var(--dome-r) * 0.27); /* keep in step with TILE in PhotoDome.tsx */
   position: relative;
-  height: clamp(440px, 72vh, 780px);
+  height: clamp(480px, 82vh, 860px);
   margin-block: var(--space-6) var(--space-8);
   overflow: hidden;
   perspective: var(--dome-r);
   perspective-origin: 50% 50%;
-  background: var(--bg);
+  background: radial-gradient(ellipse at 50% 45%, #1b181b 0%, var(--rich-black) 70%);
+  color: var(--raw);
   cursor: grab;
-  touch-action: pan-y; /* vertical swipes still scroll the page on phones */
+  touch-action: none; /* every drag direction turns the dome, on phones too */
   user-select: none;
   -webkit-user-select: none;
-  /* Soft rim, so the dome fades into the page instead of ending at a box edge. */
-  mask-image: radial-gradient(ellipse 72% 78% at 50% 50%, #000 55%, transparent 100%);
+  outline: none;
 }
+.dome:focus-visible { box-shadow: inset 0 0 0 3px var(--chartreuse); }
 .dome.is-dragging { cursor: grabbing; }
+/* Vignette: the rim falls away into black, so the dome feels deep. */
+.dome::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 60% 62% at 50% 50%, transparent 45%, rgb(10 10 10 / 0.75) 80%, var(--rich-black) 100%);
+}
 .dome-sphere {
   position: absolute;
   top: 50%;
@@ -152,36 +163,48 @@
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   overflow: hidden;
-  border-radius: var(--radius);
-  background: var(--surface);
+  border-radius: 6px;
+  background: var(--charcoal);
 }
-.dome-tile img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.dome-tile img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+/* Darkens tiles away from the centre; the script sets --dim per tile. */
+.dome-tile::after { content: ""; position: absolute; inset: 0; background: var(--rich-black); opacity: var(--dim, 0.5); }
+.dome-tile.is-front { box-shadow: 0 0 0 2px var(--fuchsia), 0 20px 60px rgb(0 0 0 / 0.6); }
+[data-mode="active"] .dome-tile { border-radius: 0; }
+
+.dome-ui {
+  position: absolute;
+  right: 0;
+  bottom: var(--space-6);
+  left: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding-inline: var(--space-4);
+  text-align: center;
   pointer-events: none;
 }
-[data-mode="active"] .dome-tile { border-radius: 0; outline: 1px solid var(--line-dark); }
+.dome-caption { min-height: 1.3em; font-family: var(--font-display); font-size: var(--type-lead); font-style: italic; }
+.dome-count,
 .dome-hint {
-  position: absolute;
-  bottom: var(--space-6);
-  left: 50%;
-  translate: -50% 0;
-  padding: var(--space-2) var(--space-4);
   font-family: var(--font-condensed);
   font-size: var(--type-label);
   font-weight: 700;
   letter-spacing: var(--track-label);
+}
+.dome-count { color: var(--stone); }
+.dome-hint {
+  padding: var(--space-2) var(--space-4);
   text-transform: uppercase;
   white-space: nowrap;
-  color: var(--cta-fg);
-  background: var(--cta-bg);
-  pointer-events: none;
-  transition: opacity var(--time-nav) var(--ease-standard);
+  color: var(--rich-black);
+  background: var(--chartreuse);
+  transition: opacity 300ms var(--ease-standard);
 }
-.dome.is-dragging .dome-hint { opacity: 0; }
-@media (max-width: 767px) { .dome { height: 70vh; } }
+.dome.has-moved .dome-hint { opacity: 0; }
+@media (max-width: 767px) { .dome { height: 72vh; } }
 
 /* ---------- Full album ---------- */
 .album-link {
@@ -263,7 +286,8 @@
 }
 .lightbox button:hover { color: var(--chartreuse); }
 .lightbox-figure { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-3); min-height: 0; }
-.lightbox-figure img { width: auto; height: auto; max-width: 100%; max-height: calc(100% - 2.5rem); object-fit: contain; }
+.lightbox-figure img { width: auto; height: auto; max-width: 100%; max-height: calc(100% - 2.5rem); object-fit: contain; background-size: cover; }
+/* The smaller file shows (as a background) while the large one loads. */
 .lightbox-figure figcaption { font-family: var(--font-display); font-size: var(--type-lead); font-style: italic; }
 
 /* Edition gallery: alternating pairs, landscape + portrait, then portrait +

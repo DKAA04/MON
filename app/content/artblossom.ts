@@ -44,6 +44,8 @@ export type ArtBlossomEdition = {
   /** The photo used on cards, the journal and social previews. */
   cover?: string;
   photos: ArtBlossomPhoto[];
+  /** More photos from the album. They appear only in the 3D photo dome, alongside `photos`. */
+  moreFromTheDay?: ArtBlossomPhoto[];
   /** The full album, e.g. a shared Google Drive folder. */
   album: { href: string; count: number; label: string } | null;
   /** Verified figures only (taken from the platform's own insights). */
@@ -97,9 +99,35 @@ export const editions: ArtBlossomEdition[] = [
       { name: "thumbs-up", width: 1066, height: 1600, alt: "A visitor with a backpack giving a thumbs up to the camera.", caption: "Thumbs up from the floor" },
       { name: "live-auction", width: 1600, height: 1066, alt: "The auctioneer in a black hoodie holding a gavel and speaking with a guest.", caption: "The live auction" },
     ],
+    moreFromTheDay: [
+      { name: "hanging-the-photo-wall", width: 1600, height: 1066, alt: "A student pins large photographs to the wall while two visitors sit on the low stage.", caption: "Hanging the photo wall" },
+      { name: "calling-the-next-bid", width: 1600, height: 1066, alt: "The auctioneer in a black hoodie and sunglasses points across the room in front of the photo wall.", caption: "Calling the next bid" },
+      { name: "gathered-for-the-auction", width: 1600, height: 1066, alt: "Visitors seen from behind gather near the stage, facing the photo wall.", caption: "Gathered for the auction" },
+      { name: "contour-relief", width: 1066, height: 1600, alt: "A sand-coloured relief panel of raised contour lines stands on a table between strands of pink flowers.", caption: "Contour lines in relief" },
+      { name: "drinks-table", width: 1600, height: 1067, alt: "A volunteer in black stands behind a table lined with rows of drink cans and bottles.", caption: "Drinks, ready for the evening" },
+      { name: "in-the-courtyard", width: 1067, height: 1600, alt: "A smiling woman with long wavy hair and turquoise earrings, photographed against green leaves in the courtyard.", caption: "In the courtyard" },
+      { name: "browsing-the-prints", width: 1066, height: 1600, alt: "A visitor in a white beanie looks down at prints on a long table while a woman in a burgundy headscarf smiles nearby.", caption: "Browsing the prints" },
+      { name: "illustrations-in-print", width: 1600, height: 1066, alt: "Eight illustrated character prints on a table, from a girl with crows to a small figure at an airport window.", caption: "Illustrations in print" },
+      { name: "black-and-white-laid-flat", width: 1066, height: 1600, alt: "Black and white paintings of curled-up figures laid along a white table, each with a name card.", caption: "Black and white, laid flat" },
+      { name: "arranging-the-prints", width: 1600, height: 1066, alt: "A person in a black hoodie arranges rows of prints across the tables.", caption: "Arranging the prints" },
+      { name: "sold", width: 1066, height: 1600, alt: "The auctioneer grins as he brings a wooden gavel down on the table.", caption: "Sold" },
+      { name: "arm-in-arm", width: 1066, height: 1600, alt: "Two women in black pose arm in arm in front of a screen showing hairstyles.", caption: "Arm in arm" },
+      { name: "between-the-tables", width: 1600, height: 1066, alt: "Visitors holding drinks talk beside a table of black and white works.", caption: "Between the tables" },
+      { name: "on-the-decks", width: 1600, height: 816, alt: "Two young men laugh over a DJ controller and a laptop by the courtyard windows.", caption: "On the decks" },
+      { name: "under-the-photo-wall", width: 1066, height: 1600, alt: "A visitor crouches, smiling, beneath a wall of photographs while others talk in the foreground.", caption: "Under the photo wall" },
+      { name: "a-closer-look", width: 1066, height: 1600, alt: "A visitor in a purple shawl studies the works on a table while others chat and pose behind.", caption: "A closer look" },
+      { name: "pastry-queue", width: 1600, height: 1066, alt: "Visitors crowd around a pastry table with a wavy white mirror.", caption: "The pastry queue" },
+      { name: "under-the-ceiling-lights", width: 1066, height: 1600, alt: "Two women, one in white and one in black, pose together under the patterned ceiling lights.", caption: "Under the ceiling lights" },
+      { name: "all-smiles", width: 1066, height: 1600, alt: "A young man in a grey sweatshirt with a backpack smiles broadly at the camera.", caption: "All smiles" },
+      { name: "desserts-are-served", width: 1066, height: 1600, alt: "A woman in a brown headscarf tilts her head and smiles behind trays of desserts.", caption: "Desserts are served" },
+      { name: "passing-a-pastry", width: 1066, height: 1600, alt: "A gloved hand passes a pastry across the dessert table to a visitor in a patterned cap.", caption: "Passing a pastry" },
+      { name: "setting-up", width: 1066, height: 1600, alt: "A woman in black moves a table in the quiet room before the doors open.", caption: "Setting up" },
+      { name: "mirror-mirror", width: 1066, height: 1600, alt: "A woman in a brown headscarf adjusts a wavy white mirror while two visitors look on.", caption: "Mirror, mirror" },
+      { name: "up-close-with-the-photographs", width: 1600, height: 1066, alt: "Visitors lean in to look at large photographs on the wall.", caption: "Up close with the photographs" },
+    ],
     album: {
       href: "https://drive.google.com/drive/folders/1VloAXiRwXns6thugi4Q5SurIidVk2ngs",
-      count: 50,
+      count: 90,
       label: "ArtBlossom First Edition Pictures",
     },
     reach: [
