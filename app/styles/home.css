@@ -383,7 +383,7 @@
    letters) to 0 (the logo assembled). Each piece has its own fall (--dx, --dy,
    --rot, --s, set by script from the assembled layout) and start (--d). */
 .logo-scatter { background: var(--bg); color: var(--fg); }
-.logo-scatter-block { position: relative; height: 220svh; }
+.logo-scatter-block { position: relative; height: 350svh; }
 .logo-scatter-stage {
   --q: 0;
   position: sticky;
@@ -399,11 +399,34 @@
 @media (prefers-reduced-motion: no-preference) {
   .logo-scatter-stage:not(.is-ready) .ls-logo { visibility: hidden; }
 }
+/* The bend: as the next section slides up over the stage, the logo tilts back
+   into the screen, shrinks and fades, like a card turning away. */
+.ls-bend {
+  display: flex;
+  flex: 1;
+  align-self: stretch;
+  align-items: center;
+  justify-content: center;
+  transform-origin: 50% 100%;
+  transform: perspective(1400px) rotateX(calc(var(--b, 0) * 34deg)) scale(calc(1 - var(--b, 0) * 0.22));
+  opacity: calc(1 - var(--b, 0) * 0.75);
+}
 .ls-logo {
   display: flex;
   align-items: center;
   gap: clamp(18px, 3.2vw, 56px);
 }
+/* The opening hero slides up over the logo like the next card on a stack. */
+.logo-scatter + .hero {
+  position: relative;
+  z-index: 2;
+  margin-top: -100svh;
+  overflow: clip;
+  border-radius: 28px 28px 0 0;
+  background: var(--bg);
+  box-shadow: 0 -24px 60px rgb(10 10 10 / 0.14);
+}
+[data-mode="active"] .logo-scatter + .hero { box-shadow: 0 -1px 0 var(--line-dark), 0 -24px 60px rgb(0 0 0 / 0.6); }
 .ls-mark {
   display: flex;
   align-items: center;
@@ -480,6 +503,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .logo-scatter-block { height: auto; }
+  .logo-scatter + .hero { margin-top: 0; border-radius: 0; box-shadow: none; }
   .logo-scatter-stage { --q: 0 !important; position: relative; top: 0; height: calc(100svh - var(--header-height)); }
   .ls-cue { display: none; }
 }
