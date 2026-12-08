@@ -114,6 +114,75 @@
 .hang-work a:hover img { transform: scale(1.02); }
 @media (prefers-reduced-motion: reduce) { .hang-work a:hover img { transform: none; } }
 
+/* ---------- Photo dome ----------
+   The visitor stands at the centre of a sphere of photos (see PhotoDome.tsx).
+   perspective equals the radius, so the camera sits exactly at the centre. */
+.dome {
+  --dome-r: 480px;
+  --dome-tile: calc(var(--dome-r) * 0.27); /* keep in step with TILE in PhotoDome.tsx */
+  position: relative;
+  height: clamp(440px, 72vh, 780px);
+  margin-block: var(--space-6) var(--space-8);
+  overflow: hidden;
+  perspective: var(--dome-r);
+  perspective-origin: 50% 50%;
+  background: var(--bg);
+  cursor: grab;
+  touch-action: pan-y; /* vertical swipes still scroll the page on phones */
+  user-select: none;
+  -webkit-user-select: none;
+  /* Soft rim, so the dome fades into the page instead of ending at a box edge. */
+  mask-image: radial-gradient(ellipse 72% 78% at 50% 50%, #000 55%, transparent 100%);
+}
+.dome.is-dragging { cursor: grabbing; }
+.dome-sphere {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  transform: translateZ(var(--dome-r));
+}
+.dome-tile {
+  position: absolute;
+  width: var(--dome-tile);
+  height: var(--dome-tile);
+  margin: calc(var(--dome-tile) / -2) 0 0 calc(var(--dome-tile) / -2);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.dome-tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+[data-mode="active"] .dome-tile { border-radius: 0; outline: 1px solid var(--line-dark); }
+.dome-hint {
+  position: absolute;
+  bottom: var(--space-6);
+  left: 50%;
+  translate: -50% 0;
+  padding: var(--space-2) var(--space-4);
+  font-family: var(--font-condensed);
+  font-size: var(--type-label);
+  font-weight: 700;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--cta-fg);
+  background: var(--cta-bg);
+  pointer-events: none;
+  transition: opacity var(--time-nav) var(--ease-standard);
+}
+.dome.is-dragging .dome-hint { opacity: 0; }
+@media (max-width: 767px) { .dome { height: 70vh; } }
+
 /* ---------- Full album ---------- */
 .album-link {
   display: grid;

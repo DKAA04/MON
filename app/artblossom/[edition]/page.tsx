@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Gallery } from "../../components/artblossom/Gallery";
+import { PhotoDome } from "../../components/artblossom/PhotoDome";
 import { ArrowLink, CroppedWordmark, ExternalLink, Folio, Spark } from "../../components/editorial";
 import { SiteFooter } from "../../components/SiteFooter";
 import { SiteHeader } from "../../components/SiteHeader";
@@ -90,6 +91,7 @@ export default async function EditionPage({ params }: Params) {
               <h2 id="gallery-title">From the <em>floor</em>.</h2>
               <p>A selection of {photos.length} photographs from the day.{edition.album ? ` The full album has ${edition.album.count}.` : ""}</p>
             </div>
+            <PhotoDome photos={photos} />
             <Gallery photos={photos} label={`Photographs from ArtBlossom ${edition.year}`} />
             {edition.album ? (
               <div className="wrap album-link">
