@@ -264,3 +264,57 @@ dt { color: var(--fg-muted); letter-spacing: var(--track-meta); }
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* ---------- Calm restraint (tokens in tokens.css) ---------- */
+/* Everything lowercase, as written in one quiet voice. Form fields keep what people type. */
+[data-mode="calm"] body,
+[data-mode="calm"] body :is(*, *::before, *::after) { text-transform: lowercase !important; }
+[data-mode="calm"] :is(input, textarea, select, option) { text-transform: none !important; }
+/* Emphasis by colour, not italics. */
+[data-mode="calm"] :is(h1, h2, h3, p) em { font-style: normal; color: var(--accent); }
+[data-mode="calm"] .longform { --h-weight: 600; --h3-weight: 600; }
+/* Soft tinted sections (Calm only; Active keeps its black). */
+[data-mode="calm"] .tint-green { --bg: var(--tint-green); --surface: #e3e8d3; --rule: #d3d8c2; background-color: var(--bg); }
+[data-mode="calm"] .tint-rose { --bg: var(--tint-rose); --surface: #ead9db; --rule: #e0cdd0; background-color: var(--bg); }
+
+/* ---------- Text that reveals itself as you read (ScrollText) ---------- */
+.scroll-text-on .scroll-word { opacity: 0.18; transition: opacity 350ms var(--ease-standard); }
+.scroll-text-on .scroll-word.is-lit { opacity: 1; }
+.scroll-key { color: var(--accent); }
+/* Active, print: plain text. */
+[data-mode="active"] .scroll-text-on .scroll-word { opacity: 1; }
+@media print { .scroll-text-on .scroll-word { opacity: 1; } }
+
+/* ---------- Spark bullets: the MON spark instead of a dot ---------- */
+.spark-list li, .pathway-roles li, .detail-list li { position: relative; padding-left: 1.4em; }
+.spark-list li::before, .pathway-roles li::before, .detail-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.5em;
+  width: 0.7em;
+  height: 0.9em;
+  background: var(--mark);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 130'%3E%3Cpath d='M50 0C54 44 63 60 100 65C63 70 54 86 50 130C46 86 37 70 0 65C37 60 46 44 50 0Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 130'%3E%3Cpath d='M50 0C54 44 63 60 100 65C63 70 54 86 50 130C46 86 37 70 0 65C37 60 46 44 50 0Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.pathway-roles li::before { top: calc(var(--space-2) + 0.35em); }
+.detail-list li::before { top: calc(var(--space-3) + 0.35em); }
+
+/* ---------- Pill tags: small outlined labels ---------- */
+.pill-tags { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.pill-tags li {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 2px 12px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-family: var(--font-condensed);
+  font-size: var(--type-label);
+  font-weight: 600;
+  letter-spacing: var(--track-meta);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.pill-tags .pill-tag-strong { background: var(--raw); border-color: var(--raw); color: var(--rich-black); }

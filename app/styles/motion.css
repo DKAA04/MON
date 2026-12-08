@@ -22,16 +22,7 @@ main { animation: page-in var(--time-page) var(--ease-standard) both; }
 @keyframes rise-in { from { opacity: 0; transform: translateY(var(--rise)); } }
 @keyframes spark-in { from { opacity: 0; transform: rotate(-45deg) scale(0.6); } }
 
-/* ---------- Active hero: words rise out of a mask, the spark turns in ---------- */
-.hero-word { animation: word-in 800ms var(--ease-enter) both; }
-.hero-word:nth-child(2) { animation-delay: 90ms; }
-.hero-word:nth-child(3) { animation-delay: 180ms; }
-.hero-word:nth-child(4) { animation-delay: 270ms; }
-@keyframes word-in { from { clip-path: inset(0 0 100% 0); transform: translateY(0.25em); } to { clip-path: inset(0 0 -10% 0); transform: none; } }
-.hero-active-figure .portrait { animation: mask-in 1100ms 250ms var(--ease-enter) both; }
-@keyframes mask-in { from { clip-path: inset(100% 0 0 0); transform: scale(1.12); } to { clip-path: inset(0); transform: none; } }
-.hero-active-spark { animation: spark-spin 1400ms 350ms var(--ease-enter) both; }
-@keyframes spark-spin { from { opacity: 0; transform: rotate(-180deg) scale(0.3); } }
+/* ---------- Active hero: the spark scatter is driven by scroll (home.css) ---------- */
 .hero-bar { animation: rise-in 700ms 420ms var(--ease-enter) both; }
 .marquee-track { animation: marquee 38s linear infinite; }
 .marquee:hover .marquee-track { animation-play-state: paused; }

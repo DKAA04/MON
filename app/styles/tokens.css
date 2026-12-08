@@ -131,6 +131,31 @@
   --hover-lift: 0px;
 }
 
+/* Calm restraint: one typeface, everything lowercase, emphasis by colour
+   rather than italics, a soft near-black, and gently tinted sections
+   (.tint-green, .tint-rose). Active keeps its condensed capitals. */
+[data-mode="calm"] {
+  --font-display: var(--font-body);
+  --font-condensed: var(--font-body);
+  --fg: #221e20;
+  --h-font: var(--font-body);
+  --h-weight: 600;
+  --h-track: -0.04em;
+  --h-leading: 0.98;
+  --h3-font: var(--font-body);
+  --h3-weight: 600;
+  --h3-track: -0.02em;
+  --track-hero: -0.055em;
+  --track-page: -0.045em;
+  --track-title: -0.02em;
+  --track-label: 0;
+  --track-meta: 0;
+  --type-label: 0.875rem;
+  --type-nav: 1rem;
+  --tint-green: #eef1e3;
+  --tint-rose: #f4eaeb;
+}
+
 /* Active, on Rich Black. */
 [data-mode="active"] {
   --bg: var(--rich-black);

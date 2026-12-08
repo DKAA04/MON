@@ -40,33 +40,7 @@
   .hero-calm-spark { top: var(--space-9); right: calc(50% + var(--space-8)); }
 }
 
-/* ---------- 01 Hero · Active: the four-word stack ---------- */
-.hero-active {
-  position: relative;
-  display: grid;
-  gap: var(--space-5);
-  padding: var(--space-7) max(var(--margin), calc((100% - var(--content-max)) / 2)) var(--space-6);
-}
-.hero-active-kicker { color: var(--chartreuse); }
-.hero-words {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  font-family: var(--font-condensed);
-  font-size: clamp(4.25rem, 17vw, 15.5rem);
-  font-weight: 700;
-  line-height: 0.84;
-  letter-spacing: -0.01em;
-  text-transform: uppercase;
-}
-.hero-word { display: block; width: fit-content; }
-.hero-word[data-pillar="create"] { color: var(--fuchsia); }
-.hero-word[data-pillar="connect"] { color: var(--raw); }
-.hero-word[data-pillar="move"] { color: var(--chartreuse); }
-.hero-word[data-pillar="grow"] { color: var(--raw); }
-.hero-active-figure { position: relative; aspect-ratio: 4 / 3; overflow: hidden; }
-.hero-active-spark { position: absolute; z-index: 3; right: var(--margin); top: 38%; width: clamp(72px, 22vw, 260px); height: auto; color: var(--fuchsia); }
+/* ---------- 01 Hero · Active: see the spark scatter below ---------- */
 .hero-bar {
   position: relative;
   z-index: 3;
@@ -89,14 +63,6 @@
 .hero-bar:hover { background: var(--fuchsia); }
 .hero-bar:hover span:last-child { transform: translate(4px, -4px); }
 .hero-bar:focus-visible { outline-color: var(--raw); }
-
-@media (min-width: 768px) {
-  .hero-active { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
-  .hero-active > * { grid-column: 1 / -1; }
-  .hero-active > .hero-words { grid-column: 1 / 11; grid-row: 2; }
-  .hero-active > .hero-active-figure { grid-column: 9 / -1; grid-row: 2; align-self: start; aspect-ratio: 4 / 5; margin-top: var(--space-9); }
-  .hero-active-spark { top: auto; bottom: 22%; right: calc(var(--margin) + 18%); }
-}
 
 /* Pillar index under the hero (both experiences). */
 .hero-index {
@@ -267,58 +233,8 @@
   .mission-grid > .mission-aside { grid-column: 9 / -1; }
 }
 
-/* ---------- 04 Pillars ---------- */
-.pillar-list { border-bottom: 1px solid var(--rule-strong); }
-.pillar-list > li { border-top: 1px solid var(--rule-strong); }
-.pillar-row {
-  position: relative;
-  display: grid;
-  grid-template-columns: 40px minmax(0, 1fr) auto;
-  align-items: center;
-  column-gap: var(--gutter);
-  row-gap: var(--space-3);
-  padding-block: var(--space-5);
-  isolation: isolate;
-}
-.pillar-row::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0 calc(var(--margin) * -1);
-  background: var(--surface);
-  transform: scaleY(0);
-  transform-origin: bottom;
-  transition: transform 450ms var(--ease-enter);
-}
-.pillar-row:hover::before, .pillar-row:focus-visible::before { transform: scaleY(1); }
-.pillar-number { font-family: var(--font-condensed); font-size: var(--type-label); font-weight: 700; letter-spacing: var(--track-meta); color: var(--fg-muted); }
-.pillar-name {
-  font-family: var(--h-font);
-  font-weight: var(--h-weight);
-  text-transform: var(--h-case);
-  font-size: clamp(3rem, 8vw, 8rem);
-  line-height: 0.9;
-  letter-spacing: var(--h-track);
-  transition: transform 450ms var(--ease-enter);
-}
-.pillar-row:hover .pillar-name { transform: translateX(12px); }
+/* ---------- 04 Pillars: see pillar cards below ---------- */
 .pillar-dot { color: var(--pillar); }
-.pillar-copy { grid-column: 2 / -1; display: flex; flex-direction: column; gap: var(--space-2); }
-.pillar-copy p { max-width: 30em; }
-.pillar-examples { color: var(--fg-muted); font-size: var(--type-small); }
-.pillar-next { font-family: var(--font-condensed); font-size: var(--type-label); font-weight: 700; letter-spacing: var(--track-meta); text-transform: uppercase; color: var(--accent); }
-.pillar-spark { grid-column: 3; grid-row: 1; width: 28px; height: 36px; color: var(--pillar); transition: transform 600ms var(--ease-enter); }
-.pillar-row:hover .pillar-spark { transform: rotate(90deg) scale(1.2); }
-[data-mode="active"] .pillar-name { color: var(--pillar); }
-[data-mode="active"] .pillar-row::before { background: var(--pillar); }
-[data-mode="active"] .pillar-row:hover, [data-mode="active"] .pillar-row:focus-visible { color: var(--rich-black); }
-[data-mode="active"] .pillar-row:hover :is(.pillar-name, .pillar-examples, .pillar-number, .pillar-next, .pillar-spark),
-[data-mode="active"] .pillar-row:focus-visible :is(.pillar-name, .pillar-examples, .pillar-number, .pillar-next, .pillar-spark) { color: var(--rich-black); }
-@media (min-width: 1024px) {
-  .pillar-row { grid-template-columns: 60px minmax(0, 5fr) minmax(0, 4fr) 60px; padding-block: var(--space-6); }
-  .pillar-copy { grid-column: 3; }
-  .pillar-spark { grid-column: 4; justify-self: end; }
-}
 
 /* ---------- 05 Archive (burgundy in both experiences) ---------- */
 .home-archive { padding-top: var(--section); overflow: hidden; }
@@ -368,3 +284,145 @@
 /* ---------- Closing ---------- */
 .closing { padding-block: var(--space-9) var(--section); }
 .closing h2 { max-width: 9em; padding-block: var(--space-10) var(--space-8); font-size: calc(var(--type-display) * 0.82); line-height: 0.9; }
+
+/* ---------- 01 Hero · Active: the spark scatter (SparkScatter.tsx) ----------
+   The block is taller than the screen; its stage sticks under the header
+   while scrolling drives --q from 1 (letters tumbled in a pile under the
+   spark) to 0 (assembled). Each letter has its own fall (--dx, --dy, --rot)
+   and its own start (--d), so they lift off one after another. */
+.scatter-block { position: relative; height: 230svh; }
+.scatter-stage {
+  --q: 1;
+  position: sticky;
+  top: var(--header-height);
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  justify-items: center;
+  height: calc(100svh - var(--header-height));
+  padding: var(--space-6) var(--margin) var(--space-6);
+  overflow: hidden;
+}
+.scatter-kicker { color: var(--chartreuse); justify-self: start; }
+.scatter-spark {
+  align-self: center;
+  width: clamp(90px, 18vw, 220px);
+  height: auto;
+  color: var(--fuchsia);
+  /* The spark turns and grows a little as the words come together. */
+  transform: rotate(calc(var(--q) * -40deg)) scale(calc(1 - var(--q) * 0.25));
+}
+.scatter-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: var(--space-6);
+  font-family: var(--font-condensed);
+  font-size: clamp(4rem, 15vw, 13rem);
+  font-weight: 700;
+  line-height: 0.86;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  text-align: center;
+}
+.scatter-line { display: block; white-space: nowrap; }
+.scatter-line.is-plain { color: var(--raw); }
+.scatter-line.is-spark { color: var(--fuchsia); }
+.scatter-space { display: inline-block; width: 0.3em; }
+.scatter-letter {
+  --t: clamp(0, calc(var(--q) * 1.5 - var(--d)), 1);
+  display: inline-block;
+  transform:
+    translate(calc(var(--dx) * var(--t)), calc(var(--dy) * var(--t)))
+    rotate(calc(var(--rot) * var(--t)));
+  will-change: transform;
+}
+.scatter-stage .hero-bar { justify-self: stretch; }
+@media (prefers-reduced-motion: reduce) {
+  .scatter-block { height: auto; }
+  .scatter-stage { --q: 0 !important; position: relative; top: 0; height: auto; min-height: calc(100svh - var(--header-height)); }
+}
+
+/* ---------- 04 Pillars as full-screen photo cards (PillarCards.tsx) ----------
+   Each card sticks under the header and the next slides up over it. */
+.pillar-cards { display: flex; flex-direction: column; gap: var(--space-5); padding-bottom: var(--space-8); }
+.pillar-card {
+  position: sticky;
+  top: calc(var(--header-height) + var(--space-4) + var(--i) * 12px);
+  height: calc(100svh - var(--header-height) - var(--space-8));
+  min-height: 460px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: 0 -12px 40px rgb(10 10 10 / 0.12);
+}
+.pillar-card-link { position: relative; display: block; height: 100%; color: var(--raw); }
+.pillar-card-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1200ms var(--ease-enter); }
+.pillar-card-link:hover .pillar-card-photo { transform: scale(1.03); }
+/* A soft shade so text always reads on the photo. */
+.pillar-card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(10 10 10 / 0.78) 0%, rgb(10 10 10 / 0.35) 45%, rgb(10 10 10 / 0.05) 75%);
+}
+.pillar-card-body {
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: clamp(20px, 4vw, 56px);
+  max-width: 900px;
+}
+.pillar-card-number { font-family: var(--font-condensed); font-size: var(--type-label); font-weight: 700; letter-spacing: var(--track-meta); }
+.pillar-card-title {
+  font-family: var(--h-font);
+  font-weight: var(--h-weight);
+  text-transform: var(--h-case);
+  letter-spacing: var(--h-track);
+  font-size: clamp(3.5rem, 11vw, 10rem);
+  line-height: 0.88;
+}
+.pillar-card-title span { color: var(--pillar); }
+[data-pillar="connect"] .pillar-card-title span, [data-pillar="grow"] .pillar-card-title span { color: var(--chartreuse); }
+.pillar-card-copy { max-width: 32em; font-size: var(--type-lead); line-height: 1.4; }
+.pillar-card .pill-tags { color: var(--raw); }
+.pillar-card-cta {
+  display: inline-flex;
+  gap: var(--space-3);
+  padding-bottom: 2px;
+  border-bottom: 1px solid currentColor;
+  font-family: var(--font-condensed);
+  font-size: var(--type-nav);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.pillar-card-link:focus-visible { outline-offset: -6px; outline-color: var(--raw); }
+@media (prefers-reduced-motion: reduce) { .pillar-card-link:hover .pillar-card-photo { transform: none; } }
+
+/* ---------- Mission: one big sentence that fills in as you read ---------- */
+.mission-lead.scroll-text { font-size: var(--type-secondary); font-weight: 500; line-height: 1.22; letter-spacing: -0.02em; }
+@media (min-width: 1024px) { .mission-grid > .mission-lead { grid-column: 3 / 11; } .mission-grid > .mission-aside { grid-column: 3 / 9; } }
+.founder-excerpt.scroll-text { font-size: var(--type-lead); line-height: 1.4; }
+
+/* ---------- Get involved: a sideways row of cards on smaller screens ---------- */
+@media (max-width: 1199px) {
+  .pathways {
+    grid-auto-flow: column;
+    grid-auto-columns: min(82%, 360px);
+    grid-template-columns: none;
+    gap: var(--gutter);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: var(--space-4);
+    margin-inline: calc(var(--margin) * -1);
+    padding-inline: var(--margin);
+    scroll-padding-inline: var(--margin);
+  }
+  .pathway { scroll-snap-align: start; padding: var(--space-6) var(--space-5); border: 1px solid var(--rule); border-radius: 16px; background: var(--surface); }
+}
+/* Leave room for the sticky pill at the bottom of phone screens. */
+@media (max-width: 767px) { .pillar-card-body { padding-bottom: calc(var(--space-5) + 64px); } }

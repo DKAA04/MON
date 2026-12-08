@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { RevealController } from "./components/editorial/Reveal";
+import { StickyCta } from "./components/StickyCta";
 import { modeScript, THEME_COLOR } from "./components/mode/mode";
 import "./styles/tokens.css";
 import "./styles/base.css";
@@ -56,6 +57,7 @@ export default function RootLayout({
       <body>
         <script dangerouslySetInnerHTML={{ __html: modeScript }} />
         {children}
+        <StickyCta />
         <RevealController />
       </body>
     </html>

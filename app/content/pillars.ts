@@ -9,6 +9,8 @@ export type Pillar = {
   lead: string;
   examples: string;
   details: string[];
+  /** Photo for the pillar's card on the homepage. For now these are ArtBlossom photos; swap in pillar photos when there are some. */
+  photo: { src: string; alt: string };
 };
 
 export const pillars: Pillar[] = [
@@ -20,6 +22,7 @@ export const pillars: Pillar[] = [
     lead: "Make something before you decide whether you are good at it.",
     examples: "Painting · photography · exhibitions · cooking · open mics · jam sessions",
     details: ["Painting, photography and collaborative art", "Art exhibitions and creative showcases", "Open mics and jam sessions", "Cooking and shared making", "Low-pressure workshops for first attempts"],
+    photo: { src: "/images/artblossom/edition-01/artists-with-their-work-1600.webp", alt: "Two students smiling and holding up their paintings of trees under starry skies." },
   },
   {
     id: "connect",
@@ -29,6 +32,7 @@ export const pillars: Pillar[] = [
     lead: "Meet through shared experiences instead of forced introductions.",
     examples: "Game Night · community sessions · peer circles · shared meals",
     details: ["Game Night and relaxed social sessions", "Peer community circles", "Shared meals and creative gatherings", "Accountability check-ins", "Space to step away and come back without shame"],
+    photo: { src: "/images/artblossom/edition-01/between-the-tables-1600.webp", alt: "Visitors holding drinks talk beside a table of artworks." },
   },
   {
     id: "move",
@@ -38,6 +42,7 @@ export const pillars: Pillar[] = [
     lead: "Reconnect with your body, energy and surroundings.",
     examples: "Dance · sports · walks · yoga · somatic exercises · low-pressure movement",
     details: ["Dance and music-led movement", "Team and social sports", "Walks and outdoor sessions", "Yoga and mindful movement", "Activities built for different comfort levels"],
+    photo: { src: "/images/artblossom/edition-01/on-the-decks-1600.webp", alt: "Two young men laugh over a DJ controller by the courtyard windows." },
   },
   {
     id: "grow",
@@ -47,6 +52,7 @@ export const pillars: Pillar[] = [
     lead: "Build confidence through small choices, useful skills and contribution.",
     examples: "Study sessions · talks · workshops · volunteering · accountability",
     details: ["Study sessions and skill sharing", "Talks and practical workshops", "Community volunteering projects", "Youth-led event and hosting roles", "Wellbeing conversations with qualified professionals"],
+    photo: { src: "/images/artblossom/edition-01/hanging-the-photo-wall-1600.webp", alt: "A student pins large photographs to the wall while hanging an exhibition." },
   },
 ];
 

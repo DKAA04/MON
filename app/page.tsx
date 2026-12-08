@@ -3,6 +3,9 @@ import { ArrowLink, CroppedWordmark, ExternalLink, Folio, Portrait, Spark } from
 import { CalendarLinks, EventRow, EventVisual, PillarTag, RegisterButton } from "./components/events/EventParts";
 import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";
+import { ScrollText } from "./components/editorial/ScrollText";
+import { PillarCards } from "./components/home/PillarCards";
+import { SparkScatter } from "./components/home/SparkScatter";
 import { TeamCallout } from "./components/team/TeamCallout";
 import { plannedEvents, upcomingEvents } from "./content/events";
 import { founder } from "./content/founder";
@@ -39,7 +42,7 @@ export default function Home() {
               <h1>Find your <em>spark</em>.</h1>
               <p className="hero-intro">Create, connect, move and grow with people who are figuring life out too.</p>
               <div className="actions">
-                <Link className="button" href="/events">Find your next experience <span aria-hidden="true">→</span></Link>
+                <Link className="button" href="/events" data-cta-twin>Find your next experience <span aria-hidden="true">→</span></Link>
                 <ArrowLink href="/about">Discover MON</ArrowLink>
               </div>
             </div>
@@ -49,22 +52,12 @@ export default function Home() {
             <Spark className="hero-calm-spark spark-green" />
           </div>
 
-          <div className="hero-active" data-show="active">
-            <p className="kicker hero-active-kicker">Not just a community. A movement.</p>
-            <h1 className="hero-words">
-              {pillars.map((pillar) => (
-                <span className="hero-word" data-pillar={pillar.id} key={pillar.id}>{pillar.title}.</span>
-              ))}
-            </h1>
-            <figure className="hero-active-figure">
-              <Portrait crop="hero" sizes="(min-width: 1024px) 34vw, 100vw" alt="Illustrated art prints laid out in rows on a white table" />
-            </figure>
-            <Spark className="hero-active-spark" />
-            <Link className="hero-bar" href="/events">
+          <SparkScatter kicker="Not just a community. A movement.">
+            <Link className="hero-bar" href="/events" data-cta-twin>
               <span>Find your next experience</span>
               <span aria-hidden="true">↗</span>
             </Link>
-          </div>
+          </SparkScatter>
 
           <nav className="hero-index" aria-label="The four pillars">
             {pillars.map((pillar) => (
@@ -147,7 +140,7 @@ export default function Home() {
         </section>
 
         {/* 03 — Why MON exists */}
-        <section className="home-founder section longform" aria-labelledby="founder-title">
+        <section className="home-founder section longform tint-rose" aria-labelledby="founder-title">
           <div className="wrap">
             <p className="kicker label-accent">Why MON exists</p>
             <div className="founder-display">
@@ -166,7 +159,7 @@ export default function Home() {
               <div className="founder-copy">
                 <p className="label">{founder.eyebrow}</p>
                 <p className="founder-standfirst">Discover the story, purpose and people behind Mind Over Numb.</p>
-                <p className="founder-excerpt">MON began with a simple frustration: people are often told to seek help only once everything has become unbearable. We want to create something earlier.</p>
+                <ScrollText className="founder-excerpt" text="MON began with a simple frustration: people are often told to seek help only once everything has become *unbearable.* We want to create something *earlier.*" />
                 <ArrowLink href="/about">Read our story</ArrowLink>
               </div>
             </div>
@@ -177,7 +170,7 @@ export default function Home() {
           <div className="wrap grid mission-grid">
             <p className="label mission-label">What MON is</p>
             <h2 id="mission-title" data-reveal>Build a life that feels like <em>yours</em>.</h2>
-            <p className="mission-lead">Mind Over Numb is a youth-led creative wellbeing community for young people who want more colour, connection and energy in their lives. Whether life feels a bit flat or you’re going through loss, burnout or a big change, there’s room for you here. It’s not therapy and there are no labels, just good people and things to do.</p>
+            <ScrollText className="mission-lead" text="Mind Over Numb is a youth-led creative wellbeing community for young people who want more *colour,* *connection* and *energy* in their lives. Whether life feels a bit flat or you’re going through loss, burnout or a big change, there’s *room* *for* *you* *here.* It’s not therapy and there are no labels, just good people and things to do." />
             <p className="mission-aside">Go at your own pace. Show up when it feels right. Keep choosing yourself.</p>
           </div>
         </section>
@@ -190,25 +183,7 @@ export default function Home() {
               <h2 id="pillars-title">Four ways to find your <em>spark</em>.</h2>
               <p>Sparks catch faster in good company. Actual things to do, new people to meet and good reasons to say yes.</p>
             </header>
-            <ol className="pillar-list">
-              {pillars.map((pillar) => {
-                const next = nextByPillar(pillar.id);
-                return (
-                  <li key={pillar.id} data-pillar={pillar.id} data-reveal>
-                    <Link className="pillar-row" href={`/programs#${pillar.id}`}>
-                      <span className="pillar-number" aria-hidden="true">{pillar.number}</span>
-                      <h3 className="pillar-name">{pillar.title}<span className="pillar-dot" aria-hidden="true">.</span></h3>
-                      <div className="pillar-copy">
-                        <p>{pillar.description}</p>
-                        <p className="pillar-examples">{pillar.examples}</p>
-                        {next ? <p className="pillar-next">{next} upcoming {next === 1 ? "event" : "events"}</p> : null}
-                      </div>
-                      <Spark className="pillar-spark" />
-                    </Link>
-                  </li>
-                );
-              })}
-            </ol>
+            <PillarCards pillars={pillars} upcoming={nextByPillar} />
           </div>
         </section>
 
@@ -236,7 +211,7 @@ export default function Home() {
         ) : null}
 
         {/* Support, honestly framed */}
-        <section className="support section" aria-labelledby="support-title">
+        <section className="support section tint-green" aria-labelledby="support-title">
           <div className="wrap grid support-grid">
             <div className="support-main">
               <p className="label label-accent">Extra support, when you want it</p>
