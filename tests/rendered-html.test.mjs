@@ -98,7 +98,8 @@ test("ArtBlossom lists editions by year and each edition has a gallery and the f
   assert.match(series.html, /href="\/artblossom\/edition-01"/);
   assert.match(series.html, /class="edition-year-label">2026</);
   const { html } = await render("/artblossom/edition-01");
-  assert.equal(html.match(/class="hang-work"/g)?.length, 12);
+  assert.match(html, /class="photo-wall"/);
+  assert.match(html, /36 photographs\. Use the arrow keys/);
   assert.match(html, /drive\.google\.com\/drive\/folders\/1VloAXiRwXns6thugi4Q5SurIidVk2ngs/);
   assert.match(html, /See all 90 photos/);
 });

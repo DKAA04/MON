@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Gallery } from "../../components/artblossom/Gallery";
-import { PhotoDome } from "../../components/artblossom/PhotoDome";
+import { PhotoWall } from "../../components/artblossom/PhotoWall";
 import { ArrowLink, CroppedWordmark, ExternalLink, Folio, Spark } from "../../components/editorial";
 import { SiteFooter } from "../../components/SiteFooter";
 import { SiteHeader } from "../../components/SiteHeader";
@@ -14,7 +13,6 @@ import {
   editionsNewestFirst,
   getEdition,
   photoSrc,
-  type ArtBlossomPhoto,
 } from "../../content/artblossom";
 
 type Params = { params: Promise<{ edition: string }> };
@@ -47,16 +45,14 @@ export default async function EditionPage({ params }: Params) {
   const position = ordered.findIndex((item) => item.slug === edition.slug);
   const newer = ordered[position - 1];
   const older = ordered[position + 1];
-  const toGalleryPhoto = (photo: ArtBlossomPhoto) => ({
+  const photos = edition.photos.map((photo) => ({
     src: photoSrc(edition, photo.name, 1600),
     thumb: photoSrc(edition, photo.name, 800),
     width: photo.width,
     height: photo.height,
     alt: photo.alt,
     caption: photo.caption,
-  });
-  const photos = edition.photos.map(toGalleryPhoto);
-  const domePhotos = [...photos, ...(edition.moreFromTheDay ?? []).map(toGalleryPhoto)];
+  }));
 
   return (
     <>
@@ -94,8 +90,7 @@ export default async function EditionPage({ params }: Params) {
               <h2 id="gallery-title">From the <em>floor</em>.</h2>
               <p>A selection of {photos.length} photographs from the day.{edition.album ? ` The full album has ${edition.album.count}.` : ""}</p>
             </div>
-            <PhotoDome photos={domePhotos} label={`${domePhotos.length} photographs from ArtBlossom ${edition.year}`} />
-            <Gallery photos={photos} label={`Photographs from ArtBlossom ${edition.year}`} />
+            <PhotoWall photos={photos} label={`Photographs from ArtBlossom ${edition.year}`} />
             {edition.album ? (
               <div className="wrap album-link">
                 <p className="label label-accent">The full album</p>

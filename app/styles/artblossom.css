@@ -1,5 +1,5 @@
 /* ArtBlossom: the series page, edition pages, gallery and photo viewer.
-   The exhibition opening, hang layout and initiative band live in pages.css. */
+   The exhibition opening and initiative band live in pages.css. */
 
 .exhibition-edition {
   display: block;
@@ -108,103 +108,83 @@
 .gallery-head h2 em { color: var(--accent); }
 [data-mode="active"] .gallery-head h2 em { color: var(--fuchsia); }
 .gallery-head p { max-width: 30em; color: var(--fg-muted); font-size: var(--type-small); }
-.exhibition-gallery .hang { padding-bottom: var(--space-9); }
-.hang-work a { display: block; overflow: hidden; cursor: zoom-in; }
-.hang-work a img { display: block; width: 100%; height: auto; transition: transform 600ms var(--ease-enter); }
-.hang-work a:hover img { transform: scale(1.02); }
-@media (prefers-reduced-motion: reduce) { .hang-work a:hover img { transform: none; } }
 
-/* ---------- Photo dome ----------
-   The visitor stands at the centre of a sphere of photos (see PhotoDome.tsx).
-   perspective equals the radius, so the camera sits exactly at the centre.
-   Always dark, in both experiences: the photos glow out of the black. */
-.dome {
-  --dome-r: 480px;
-  --dome-tile: calc(var(--dome-r) * 0.27); /* keep in step with TILE in PhotoDome.tsx */
+/* ---------- Photo wall ----------
+   Photos float on a wall that curves all the way round the visitor
+   (see PhotoWall.tsx). --p is the camera distance to the nearest part of the
+   wall; every size and position is a multiple of it. Follows the page: light
+   in Calm, dark in Active. */
+.photo-wall {
+  --p: 600px;
   position: relative;
-  height: clamp(480px, 82vh, 860px);
-  margin-block: var(--space-6) var(--space-8);
+  height: max(520px, calc(100svh - var(--header-height)));
+  margin-top: var(--space-5);
   overflow: hidden;
-  perspective: var(--dome-r);
+  perspective: var(--p);
   perspective-origin: 50% 50%;
-  background: radial-gradient(ellipse at 50% 45%, #1b181b 0%, var(--rich-black) 70%);
-  color: var(--raw);
+  background: var(--bg);
   cursor: grab;
-  touch-action: none; /* every drag direction turns the dome, on phones too */
+  touch-action: none; /* every drag direction moves the wall, on phones too */
   user-select: none;
   -webkit-user-select: none;
   outline: none;
 }
-.dome:focus-visible { box-shadow: inset 0 0 0 3px var(--chartreuse); }
-.dome.is-dragging { cursor: grabbing; }
-/* Vignette: the rim falls away into black, so the dome feels deep. */
-.dome::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background: radial-gradient(ellipse 60% 62% at 50% 50%, transparent 45%, rgb(10 10 10 / 0.75) 80%, var(--rich-black) 100%);
-}
-.dome-sphere {
+.photo-wall:focus-visible { box-shadow: inset 0 0 0 3px var(--focus); }
+.photo-wall.is-dragging { cursor: grabbing; }
+.photo-wall-world {
   position: absolute;
   top: 50%;
   left: 50%;
   width: 0;
   height: 0;
   transform-style: preserve-3d;
-  transform: translateZ(var(--dome-r));
+  transform: translateZ(calc(var(--p) * 0.85));
 }
-.dome-tile {
+.photo-wall-item {
   position: absolute;
-  width: var(--dome-tile);
-  height: var(--dome-tile);
-  margin: calc(var(--dome-tile) / -2) 0 0 calc(var(--dome-tile) / -2);
+  top: 0;
+  left: 0;
+  transform-origin: 0 0; /* the item's transform ends by centring it on the wall's axis point */
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  overflow: hidden;
-  border-radius: 6px;
-  background: var(--charcoal);
 }
-.dome-tile img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
-/* Darkens tiles away from the centre; the script sets --dim per tile. */
-.dome-tile::after { content: ""; position: absolute; inset: 0; background: var(--rich-black); opacity: var(--dim, 0.5); }
-.dome-tile.is-front { box-shadow: 0 0 0 2px var(--fuchsia), 0 20px 60px rgb(0 0 0 / 0.6); }
-[data-mode="active"] .dome-tile { border-radius: 0; }
-
-.dome-ui {
-  position: absolute;
-  right: 0;
-  bottom: var(--space-6);
-  left: 0;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-2);
-  padding-inline: var(--space-4);
-  text-align: center;
+.photo-wall-float {
+  width: 100%;
+  height: 100%;
+  animation: photo-wall-float 8s ease-in-out infinite alternate;
+}
+@keyframes photo-wall-float {
+  from { translate: 0 calc(var(--float, 10px) * -1); }
+  to { translate: 0 var(--float, 10px); }
+}
+.photo-wall-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--radius);
+  background: var(--surface);
   pointer-events: none;
 }
-.dome-caption { min-height: 1.3em; font-family: var(--font-display); font-size: var(--type-lead); font-style: italic; }
-.dome-count,
-.dome-hint {
+.photo-wall-hint {
+  position: absolute;
+  bottom: var(--space-5);
+  left: 50%;
+  z-index: 1;
+  translate: -50% 0;
   font-family: var(--font-condensed);
   font-size: var(--type-label);
   font-weight: 700;
   letter-spacing: var(--track-label);
-}
-.dome-count { color: var(--stone); }
-.dome-hint {
-  padding: var(--space-2) var(--space-4);
   text-transform: uppercase;
   white-space: nowrap;
-  color: var(--rich-black);
-  background: var(--chartreuse);
-  transition: opacity 300ms var(--ease-standard);
+  padding: var(--space-2) var(--space-3);
+  color: var(--fg-muted);
+  background: var(--bg);
+  pointer-events: none;
+  transition: opacity 400ms var(--ease-standard);
 }
-.dome.has-moved .dome-hint { opacity: 0; }
-@media (max-width: 767px) { .dome { height: 72vh; } }
+.photo-wall.has-moved .photo-wall-hint { opacity: 0; }
 
 /* ---------- Full album ---------- */
 .album-link {
@@ -290,18 +270,3 @@
 /* The smaller file shows (as a background) while the large one loads. */
 .lightbox-figure figcaption { font-family: var(--font-display); font-size: var(--type-lead); font-style: italic; }
 
-/* Edition gallery: alternating pairs, landscape + portrait, then portrait +
-   landscape. Order photos L P P L L P P L… in artblossom.ts to match. */
-@media (min-width: 768px) {
-  .exhibition-gallery .hang > .hang-work { padding-top: 0; align-self: center; }
-  .exhibition-gallery .hang > .hang-work:nth-child(4n + 1) { grid-column: 1 / 6; }
-  .exhibition-gallery .hang > .hang-work:nth-child(4n + 2) { grid-column: 6 / -1; }
-  .exhibition-gallery .hang > .hang-work:nth-child(4n + 3) { grid-column: 1 / 4; }
-  .exhibition-gallery .hang > .hang-work:nth-child(4n + 4) { grid-column: 4 / -1; }
-}
-@media (min-width: 1024px) {
-  .exhibition-gallery .hang > .hang-work:nth-child(4n + 1) { grid-column: 1 / 8; }
-  .exhibition-gallery .hang > .hang-work:nth-child(4n + 2) { grid-column: 9 / -1; }
-  .exhibition-gallery .hang > .hang-work:nth-child(4n + 3) { grid-column: 2 / 6; }
-  .exhibition-gallery .hang > .hang-work:nth-child(4n + 4) { grid-column: 7 / -1; }
-}

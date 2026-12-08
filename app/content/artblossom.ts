@@ -10,9 +10,11 @@
  *    (`edition-02`, `edition-03`…).
  * 2. Before the photos exist, leave `photos` empty and `album` null. The page
  *    shows a typographic placeholder instead of the gallery.
- * 3. After the event, put a selection of 8–14 photos in
+ * 3. After the event, put a selection of 20–40 photos in
  *    `public/images/artblossom/<slug>/` as `<name>-1600.webp` and
  *    `<name>-800.webp`, list them in `photos`, and link the full album.
+ *    They float on the edition page's photo wall; the first few also appear
+ *    on the series page.
  * Add only confirmed dates, places and figures.
  */
 
@@ -44,8 +46,6 @@ export type ArtBlossomEdition = {
   /** The photo used on cards, the journal and social previews. */
   cover?: string;
   photos: ArtBlossomPhoto[];
-  /** More photos from the album. They appear only in the 3D photo dome, alongside `photos`. */
-  moreFromTheDay?: ArtBlossomPhoto[];
   /** The full album, e.g. a shared Google Drive folder. */
   album: { href: string; count: number; label: string } | null;
   /** Verified figures only (taken from the platform's own insights). */
@@ -98,8 +98,6 @@ export const editions: ArtBlossomEdition[] = [
       { name: "peace-sign", width: 1066, height: 1600, alt: "A smiling visitor in a burgundy headscarf making a peace sign beside the golden leaf painting.", caption: "Good energy in the room" },
       { name: "thumbs-up", width: 1066, height: 1600, alt: "A visitor with a backpack giving a thumbs up to the camera.", caption: "Thumbs up from the floor" },
       { name: "live-auction", width: 1600, height: 1066, alt: "The auctioneer in a black hoodie holding a gavel and speaking with a guest.", caption: "The live auction" },
-    ],
-    moreFromTheDay: [
       { name: "hanging-the-photo-wall", width: 1600, height: 1066, alt: "A student pins large photographs to the wall while two visitors sit on the low stage.", caption: "Hanging the photo wall" },
       { name: "calling-the-next-bid", width: 1600, height: 1066, alt: "The auctioneer in a black hoodie and sunglasses points across the room in front of the photo wall.", caption: "Calling the next bid" },
       { name: "gathered-for-the-auction", width: 1600, height: 1066, alt: "Visitors seen from behind gather near the stage, facing the photo wall.", caption: "Gathered for the auction" },
