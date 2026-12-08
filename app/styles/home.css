@@ -368,3 +368,118 @@
 /* ---------- Closing ---------- */
 .closing { padding-block: var(--space-9) var(--section); }
 .closing h2 { max-width: 9em; padding-block: var(--space-10) var(--space-8); font-size: calc(var(--type-display) * 0.82); line-height: 0.9; }
+
+/* ---------- Mission and founder: one big sentence that fills in as you read (Calm) ---------- */
+[data-mode="calm"] .mission-lead.scroll-text { font-size: var(--type-secondary); line-height: 1.22; letter-spacing: -0.015em; }
+@media (min-width: 1024px) {
+  [data-mode="calm"] .mission-grid > .mission-lead { grid-column: 3 / 11; }
+  [data-mode="calm"] .mission-grid > .mission-aside { grid-column: 3 / 9; }
+}
+[data-mode="calm"] .founder-excerpt.scroll-text { font-size: var(--type-lead); line-height: 1.4; }
+
+/* ---------- 00 The MON logo, taken apart (LogoScatter.tsx) ----------
+   The block is taller than the screen; its stage sticks under the header and
+   scrolling drives --q from 1 (spark hovering over a tumbled, faded pile of
+   letters) to 0 (the logo assembled). Each piece has its own fall (--dx, --dy,
+   --rot, --s, set by script from the assembled layout) and start (--d). */
+.logo-scatter { background: var(--bg); color: var(--fg); }
+.logo-scatter-block { position: relative; height: 220svh; }
+.logo-scatter-stage {
+  --q: 0;
+  position: sticky;
+  top: var(--header-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(100svh - var(--header-height));
+  padding-inline: var(--margin);
+  overflow: hidden;
+}
+/* Until the script has placed the pieces, keep the logo out of sight (no flash of the assembled logo). */
+@media (prefers-reduced-motion: no-preference) {
+  .logo-scatter-stage:not(.is-ready) .ls-logo { visibility: hidden; }
+}
+.ls-logo {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 3.2vw, 56px);
+}
+.ls-mark {
+  display: flex;
+  align-items: center;
+  font-family: var(--font-body);
+  font-size: clamp(5.5rem, 17vw, 16rem);
+  font-weight: 700;
+  line-height: 0.8;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+.ls-spark { display: inline-flex; margin-inline: 0.02em; color: var(--fuchsia); }
+.ls-spark .spark { width: auto; height: 1.18em; }
+.ls-divider {
+  align-self: stretch;
+  width: 1px;
+  margin-block: 0.4em;
+  background: currentColor;
+  opacity: calc(1 - var(--q) * 2);
+}
+.ls-name {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 6.6vw, 6.25rem);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+.ls-name-line { display: block; white-space: nowrap; }
+.ls-space { display: inline-block; width: 0.25em; }
+.ls-tagline {
+  margin-top: 0.7em;
+  font-family: var(--font-condensed);
+  font-size: clamp(0.7rem, 0.55rem + 0.6vw, 1.1rem);
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  opacity: clamp(0, calc(1 - var(--q) * 6), 1);
+}
+.ls-piece {
+  --dx: 0px; --dy: 0px; --rot: 0deg; --s: 1; --d: 0;
+  --t: clamp(0, calc(var(--q) * 1.5 - var(--d)), 1);
+  display: inline-block;
+  transform:
+    translate(calc(var(--dx) * var(--t)), calc(var(--dy) * var(--t)))
+    rotate(calc(var(--rot) * var(--t)))
+    scale(calc(1 + (var(--s) - 1) * var(--t)));
+  /* Faded while numb in the pile; full colour once in place. */
+  opacity: calc(1 - var(--t) * 0.6);
+  will-change: transform;
+}
+.ls-spark.ls-piece { opacity: 1; }
+.ls-cue {
+  position: absolute;
+  bottom: var(--space-5);
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  gap: var(--space-2);
+  font-family: var(--font-condensed);
+  font-size: var(--type-label);
+  font-weight: 700;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  opacity: clamp(0, calc(var(--q) * 3 - 2), 1);
+}
+.logo-scatter-stage:not(.is-ready) .ls-cue { opacity: 0; }
+[data-mode="active"] .ls-name-line { font-style: italic; }
+@media (max-width: 767px) {
+  .ls-logo { flex-direction: column; gap: var(--space-5); text-align: center; }
+  .ls-divider { display: none; }
+  .ls-name { align-items: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-scatter-block { height: auto; }
+  .logo-scatter-stage { --q: 0 !important; position: relative; top: 0; height: calc(100svh - var(--header-height)); }
+  .ls-cue { display: none; }
+}

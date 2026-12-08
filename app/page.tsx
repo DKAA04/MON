@@ -3,6 +3,8 @@ import { ArrowLink, CroppedWordmark, ExternalLink, Folio, Portrait, Spark } from
 import { CalendarLinks, EventRow, EventVisual, PillarTag, RegisterButton } from "./components/events/EventParts";
 import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";
+import { ScrollText } from "./components/editorial/ScrollText";
+import { LogoScatter } from "./components/home/LogoScatter";
 import { TeamCallout } from "./components/team/TeamCallout";
 import { plannedEvents, upcomingEvents } from "./content/events";
 import { founder } from "./content/founder";
@@ -31,6 +33,9 @@ export default function Home() {
     <>
       <SiteHeader />
       <main id="main" className="home">
+        {/* 00 — The MON logo assembles from a tumbled pile as you scroll */}
+        <LogoScatter />
+
         {/* 01 — Hero: one purpose, two compositions */}
         <section className="hero" aria-label="Introduction">
           <div className="hero-calm" data-show="calm">
@@ -166,7 +171,7 @@ export default function Home() {
               <div className="founder-copy">
                 <p className="label">{founder.eyebrow}</p>
                 <p className="founder-standfirst">Discover the story, purpose and people behind Mind Over Numb.</p>
-                <p className="founder-excerpt">MON began with a simple frustration: people are often told to seek help only once everything has become unbearable. We want to create something earlier.</p>
+                <ScrollText className="founder-excerpt" text="MON began with a simple frustration: people are often told to seek help only once everything has become *unbearable.* We want to create something *earlier.*" />
                 <ArrowLink href="/about">Read our story</ArrowLink>
               </div>
             </div>
@@ -177,7 +182,7 @@ export default function Home() {
           <div className="wrap grid mission-grid">
             <p className="label mission-label">What MON is</p>
             <h2 id="mission-title" data-reveal>Build a life that feels like <em>yours</em>.</h2>
-            <p className="mission-lead">Mind Over Numb is a youth-led creative wellbeing community for young people who want more colour, connection and energy in their lives. Whether life feels a bit flat or you’re going through loss, burnout or a big change, there’s room for you here. It’s not therapy and there are no labels, just good people and things to do.</p>
+            <ScrollText className="mission-lead" text="Mind Over Numb is a youth-led creative wellbeing community for young people who want more *colour,* *connection* and *energy* in their lives. Whether life feels a bit flat or you’re going through loss, burnout or a big change, there’s *room* *for* *you* *here.* It’s not therapy and there are no labels, just good people and things to do." />
             <p className="mission-aside">Go at your own pace. Show up when it feels right. Keep choosing yourself.</p>
           </div>
         </section>

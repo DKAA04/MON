@@ -264,3 +264,10 @@ dt { color: var(--fg-muted); letter-spacing: var(--track-meta); }
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* ---------- Text that reveals itself as you read (ScrollText, Calm only) ---------- */
+.scroll-text-on .scroll-word { transition: opacity 350ms var(--ease-standard); }
+[data-mode="calm"] .scroll-text-on .scroll-word { opacity: 0.18; }
+[data-mode="calm"] .scroll-text-on .scroll-word.is-lit { opacity: 1; }
+[data-mode="calm"] .scroll-key { color: var(--accent); }
+@media print { .scroll-text-on .scroll-word { opacity: 1 !important; } }
